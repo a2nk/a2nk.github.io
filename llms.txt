@@ -4,3 +4,4 @@ Web developer and server specialist in Indonesia. English blog with practical gu
 
 ## Blog
 - How to Choose a VPS for a Small Business Website: https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html
+- cPanel vs Plesk vs CyberPanel: Which Panel Should You Pick?: https://aanx.is-a.dev/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html
