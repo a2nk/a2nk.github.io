@@ -1,6 +1,6 @@
 {
  "name": "Aanx Code Blog",
- "short_name": "Aanx Blog",
+ "short_name": "Aanx Code Blog",
  "start_url": "/blog/",
  "scope": "/blog/",
  "display": "standalone",
