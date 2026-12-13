@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Harden a Fresh Ubuntu VPS in 30 Minutes | Aanx Code Blog</title>
+<meta name="description" content="Harden a fresh Ubuntu VPS in 30 minutes: SSH keys, UFW, Fail2ban, and automatic security updates, with exact commands and honest trade-offs.">
+<link rel="canonical" href="https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to Harden a Fresh Ubuntu VPS in 30 Minutes | Aanx Code Blog">
+<meta property="og:description" content="Harden a fresh Ubuntu VPS in 30 minutes: SSH keys, UFW, Fail2ban, and automatic security updates, with exact commands and honest trade-offs.">
+<meta property="og:url" content="https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html"><meta property="og:image" content="https://aanx.is-a.dev/blog/images/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.jpg">
+<meta name="theme-color" id="theme-color" content="#060b15">
+<script>(function(){var t=null;try{t=localStorage.getItem('aanx-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.dataset.theme=t;var m=document.getElementById('theme-color');if(m)m.content=(t==='light')?'#eef0f3':'#060b15';})();</script>
+<link rel="manifest" href="/blog/manifest.webmanifest">
+<link rel="icon" href="/blog/images/icon-192.png">
+<link rel="apple-touch-icon" href="/blog/images/icon-192.png">
+<style>
+:root{--bg:#060b15;--panel:#101a2e;--card:#14213a;--card2:#0c1425;--gold:#c9a227;--gold2:#e6c65a;--text:#f2ecdc;--muted:#a9b2c6;--line:#26365a;--headerbg:rgba(13,21,38,.95);--navbg:rgba(13,21,38,.98);--bodytext:#e8e2d2;--shadow:0 10px 30px rgba(0,0,0,.45);--shadow-sm:0 2px 10px rgba(0,0,0,.35);color-scheme:dark}
+html[data-theme="light"]{--bg:#eef0f3;--panel:#ffffff;--card:#ffffff;--card2:#f0f2f5;--gold:#b8912a;--gold2:#8a6d0f;--text:#1c2436;--muted:#5a6478;--line:#e3e6eb;--headerbg:rgba(255,255,255,.96);--navbg:rgba(255,255,255,.98);--bodytext:#2a3247;--shadow:0 2px 12px rgba(20,30,50,.10);--shadow-sm:0 1px 4px rgba(20,30,50,.08);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);transition:background-color .25s,color .25s;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.65;padding-bottom:76px}
+a{color:var(--gold2);text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:var(--headerbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.logo{width:40px;height:40px;border-radius:12px}
+.brand{font-weight:800;letter-spacing:.04em;font-size:19px;color:var(--text)}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+nav.desk{margin-left:auto;display:none;gap:22px;font-weight:600}
+nav.desk a{color:var(--text)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px 24px 22px;margin:20px 0 24px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15}
+.hero h1 span{color:var(--gold2)}
+.hero p{color:var(--muted);max-width:640px;margin-top:10px;font-size:17px}
+.search{margin:22px 0 6px;display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:13px 18px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font-size:16px}.search input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;transition:background-color .2s,color .2s}
+.chip.on{background:var(--gold);color:#14100a;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr;gap:22px;padding-bottom:34px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}nav.desk{display:flex}body{padding-bottom:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s,border-color .15s,background-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+.card .pad{padding:18px 20px 20px}
+.meta{font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.meta .cat{color:var(--gold2);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.card h2{font-size:21px;line-height:1.3;margin-bottom:8px}
+.card h2 a{color:var(--text)}
+.card p{color:var(--muted);font-size:15px}
+.read{margin-top:14px;font-weight:700;font-size:14.5px}
+.empty{color:var(--muted);padding:30px 0;display:none}
+article.page{max-width:800px;margin:20px auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px 22px 16px}@media(max-width:840px){article.page{margin:16px 12px}}@media(min-width:720px){article.page{padding:38px 42px 22px}}
+article.page h1{font-size:clamp(28px,5vw,42px);line-height:1.18;margin:10px 0 14px}
+article.page .cover{width:100%;border-radius:20px;margin:18px 0 8px;border:1px solid var(--line)}
+article.page h2{font-size:24px;margin:34px 0 10px;color:var(--gold2)}
+article.page p{margin:0 0 16px;font-size:17.5px;color:var(--bodytext)}
+.faq{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:34px 0}
+.faq h2{margin-top:0}
+.faq h3{font-size:17px;margin:16px 0 6px}
+.faq p{font-size:16px;color:var(--muted)}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.share a,.share button{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14.5px;cursor:pointer;font-family:inherit}
+.share a:hover,.share button:hover{border-color:var(--gold)}
+.related{max-width:800px;margin:0 auto;padding:6px 18px 30px}
+.related h2{font-size:22px;margin-bottom:16px}
+footer.site{border-top:1px solid var(--line);margin-top:20px;padding:28px 0 34px;color:var(--muted);font-size:14px;text-align:center}
+footer.site a{margin:0 8px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navbg);border-top:1px solid var(--line);box-shadow:0 -2px 12px rgba(20,30,50,.08);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav.bottom a{text-align:center;color:var(--muted);font-size:11.5px;font-weight:600}
+nav.bottom a svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom a.on{color:var(--gold2)}
+@media(min-width:720px){nav.bottom{display:none}}
+.simple{max-width:800px;margin:20px auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px 22px}@media(max-width:840px){.simple{margin:16px 12px}}@media(min-width:720px){.simple{padding:38px 42px}}
+.simple h1{font-size:34px;margin-bottom:16px}
+.simple h2{font-size:21px;color:var(--gold2);margin:26px 0 8px}
+.simple p,.simple li{color:var(--bodytext);font-size:16.5px;margin-bottom:12px}
+.simple ul{padding-left:22px}
+.theme-toggle{margin-left:auto;flex:none;width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--gold2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .15s,background-color .25s,color .25s}
+.theme-toggle:hover{border-color:var(--gold)}
+.theme-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.theme-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .icon-moon{display:none}
+html[data-theme="light"] .theme-toggle .icon-sun{display:none}
+html[data-theme="light"] .theme-toggle .icon-moon{display:block}
+@media(min-width:720px){nav.desk{margin-left:auto}.theme-toggle{margin-left:18px}}
+</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to Harden a Fresh Ubuntu VPS in 30 Minutes", "description": "Harden a fresh Ubuntu VPS in 30 minutes: SSH keys, UFW, Fail2ban, and automatic security updates, with exact commands and honest trade-offs.", "image": "https://aanx.is-a.dev/blog/images/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.jpg", "datePublished": "2026-12-13", "mainEntityOfPage": "https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html", "author": {"@type": "Person", "name": "Aanx Code", "url": "https://aanx.is-a.dev/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I change the SSH port from 22 to something else?", "acceptedAnswer": {"@type": "Answer", "text": "It reduces log noise because most scanners only try port 22, but it is not real security on its own. Key-only login, no root login, UFW, and Fail2ban matter far more. If you do move the port, update UFW and Fail2ban to match, and write the new port in your server notes so you do not lock yourself out later."}}, {"@type": "Question", "name": "Will disabling root login break cPanel, Plesk, or CyberPanel?", "acceptedAnswer": {"@type": "Answer", "text": "No. The panels run their own services and do not need direct root SSH login to work day to day. You still get full control through your sudo user. Some installers want root access during the initial install, so either install the panel first or use sudo -i for that step, then apply the SSH settings."}}, {"@type": "Question", "name": "What if I lock myself out after turning off password login?", "acceptedAnswer": {"@type": "Answer", "text": "Use your cloud provider's web console or rescue mode, which does not depend on SSH. Log in there, fix ~/.ssh/authorized_keys or temporarily set PasswordAuthentication back to yes, restart SSH, and test again. This is why you should keep the first session open and test a second login before closing anything."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="/blog/" style="display:flex;align-items:center;gap:14px"><img class="logo" src="/blog/images/icon-192.png" alt="Aanx Code logo">
+<span class="brand">Aanx Code<small>Blog</small></span></a>
+<nav class="desk"><a href="/">Home</a><a href="/blog/">Articles</a><a href="/blog/#categories">Categories</a><a href="/blog/about.html">About</a></nav>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="false" title="Light / dark mode"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<article class="page">
+<div class="meta"><span class="cat">Server Security</span><span>2026-12-13</span><span>6 min read</span><span>by Aanx Code</span></div>
+<h1>How to Harden a Fresh Ubuntu VPS in 30 Minutes</h1>
+<img class="cover" src="/blog/images/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.jpg" alt="Terminal window showing SSH, UFW firewall, and Fail2ban commands on a fresh Ubuntu VPS">
+<p>A fresh Ubuntu VPS starts getting scanned within minutes of coming online, not days. I see it every time I hand a server over to a client: the auth log fills with password guesses for root, admin, and ubuntu before the website is even installed. The good news is that the first layer of protection is boring and fast. The routine below is what I run on a new Ubuntu 24.04 LTS server before installing cPanel, Plesk, CyberPanel, or a plain LAMP/LEMP stack. It takes about 30 minutes if you keep a second terminal open and do not rush the SSH step.</p><h2>Minutes 0-5: Update everything, then create your own user</h2><p>Log in once as root with the password or key your provider gave you, then update the package lists and installed packages:
+
+apt update &amp;&amp; apt upgrade -y
+
+On a small 2 vCPU / 4 GB RAM VPS this usually finishes in 2 to 4 minutes. If it asks about restarting services, accept the default. Then create a named user for yourself instead of working as root all day:
+
+adduser alex
+usermod -aG sudo alex
+
+Use your real first name or a short handle you will remember, not admin or support, because bots guess those names constantly. Set a long passphrase for sudo, at least 16 characters. This account is your daily door; root becomes an emergency account you almost never touch directly. That separation also gives you a clearer audit trail: sudo commands are logged with your username attached.</p><h2>Minutes 5-12: SSH keys first, password login off second</h2><p>On your own computer, generate an Ed25519 key if you do not have one yet:
+
+ssh-keygen -t ed25519 -C &quot;alex@laptop&quot;
+
+Copy the public key to the server with ssh-copy-id alex@YOUR_SERVER_IP, or paste the contents of ~/.ssh/id_ed25519.pub into ~/.ssh/authorized_keys on the server. Then, and this order matters, open a new terminal and prove that ssh alex@YOUR_SERVER_IP works and that sudo -i succeeds. Only after that test passes, edit /etc/ssh/sshd_config and set these three lines:
+
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+
+Run sshd -t to check the syntax, then systemctl restart ssh. Keep your first session open until you have logged in successfully a second time. Most lockouts I get called about are self-inflicted: someone disables password login before testing the key, closes the only session, and then needs the provider&#x27;s rescue console. The trade-off is real too. Key-only login is far stronger than a password, but if you lose the laptop and have no backup key, you are relying on that rescue console. Store an encrypted backup of the private key somewhere separate.</p><h2>Minutes 12-18: UFW - open only the ports you actually use</h2><p>Ubuntu ships with UFW, a simple front end for the firewall. Set the defaults to deny incoming and allow outgoing, allow SSH before enabling anything, then turn it on:
+
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow OpenSSH
+ufw enable
+ufw status verbose
+
+For a typical small-business website you then add ufw allow 80/tcp and ufw allow 443/tcp. Stop there unless you have a reason. Panel ports are the usual temptation: cPanel uses 2087, Plesk uses 8443, and CyberPanel uses 8090. If you run a panel, you may need its port open, but restrict it to your office or home IP when that IP is reasonably stable, for example ufw allow from 203.0.113.10 to any port 8443. If you are still choosing a panel, the security differences are smaller than the workflow differences, which I compare here: https://aanx.is-a.dev/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html
+
+One honest warning: Docker can publish ports in a way that bypasses UFW rules. If you run containers, check docker ps and your cloud provider&#x27;s firewall as well instead of trusting ufw status alone.</p><h2>Minutes 18-23: Fail2ban for the noise that still gets through</h2><p>Even with password login disabled, bots will keep knocking on port 22. Fail2ban watches the log and temporarily bans addresses that fail repeatedly, which cuts the noise and slows down anyone probing for a mistake in your setup:
+
+apt install fail2ban -y
+
+Create /etc/fail2ban/jail.local instead of editing the packaged jail.conf, so updates do not overwrite your settings:
+
+[sshd]
+enabled = true
+maxretry = 5
+findtime = 10m
+bantime = 1h
+
+Then systemctl enable --now fail2ban and check fail2ban-client status sshd. Five failures in 10 minutes earns a 1-hour ban. That is strict enough to matter and loose enough that one mistyped key passphrase will not lock you out for a day. The trade-off: if your whole office shares one public IP and a colleague keeps failing, everyone at that IP gets banned together. For a 3-person shop that is an annoyance; for a 30-person office, whitelist the office IP with ignoreip in the same file.</p><h2>Minutes 23-28: Automatic security updates, not automatic everything</h2><p>Most small servers are not breached by exotic attacks. They are breached because a known flaw sat unpatched for 4 months. Ubuntu&#x27;s unattended-upgrades package applies security updates on its own:
+
+apt install unattended-upgrades -y
+dpkg-reconfigure -plow unattended-upgrades
+
+Answer yes, then confirm with systemctl status unattended-upgrades. By default this targets security updates, not every package upgrade, which is the right balance for a business site: critical fixes land within a day, while feature changes wait for you. Check /etc/apt/apt.conf.d/50unattended-upgrades once, and decide consciously about automatic reboots. I leave Automatic-Reboot off for client shops and reboot manually in a quiet window, because a 3 a.m. restart during a payment batch is worse than a kernel patch waiting until Sunday. If nobody on your team will ever reboot manually, turning it on for a set hour is the more honest choice.</p><h2>Minutes 28-30: Verify, then write down what you did</h2><p>Spend the last 2 minutes proving the setup instead of assuming it. From a fresh terminal, log in with your key, run sudo whoami, check ufw status numbered, and try a password login to confirm it is refused. Then write five lines in a note your team can find: server IP, your username, where the backup key lives, which ports are open and why, and the date you last rebooted. That note saves more time during an incident than any single tool above.
+
+Be clear about the limits, though. This routine does not protect a weak WordPress admin password, an unpatched plugin, a leaked database backup, or a phishing email that hands someone your key passphrase. It closes the front door properly; it does not guard every window. Backups stored off the server, unique passwords in a manager, and two-factor authentication on the panel and provider account are the next layer. If you would rather have this done and documented for you, that is the kind of setup and handover work I do at Aanx Code: https://aanx.is-a.dev/</p>
+<section class="faq"><h2>Frequently asked questions</h2><h3>Should I change the SSH port from 22 to something else?</h3><p>It reduces log noise because most scanners only try port 22, but it is not real security on its own. Key-only login, no root login, UFW, and Fail2ban matter far more. If you do move the port, update UFW and Fail2ban to match, and write the new port in your server notes so you do not lock yourself out later.</p><h3>Will disabling root login break cPanel, Plesk, or CyberPanel?</h3><p>No. The panels run their own services and do not need direct root SSH login to work day to day. You still get full control through your sudo user. Some installers want root access during the initial install, so either install the panel first or use sudo -i for that step, then apply the SSH settings.</p><h3>What if I lock myself out after turning off password login?</h3><p>Use your cloud provider&#x27;s web console or rescue mode, which does not depend on SSH. Log in there, fix ~/.ssh/authorized_keys or temporarily set PasswordAuthentication back to yes, restart SSH, and test again. This is why you should keep the first session open and test a second login before closing anything.</p></section>
+<div class="share">
+<a href="https://wa.me/?text=How to Harden a Fresh Ubuntu VPS in 30 Minutes%20https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a href="https://twitter.com/intent/tweet?text=How to Harden a Fresh Ubuntu VPS in 30 Minutes&amp;url=https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html" target="_blank" rel="noopener">Share on X</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html" target="_blank" rel="noopener">Share on LinkedIn</a>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText('https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html');this.textContent='Link copied'">Copy link</button>
+</div></article>
+<section class="related"><h2>Related articles</h2><div class="grid"><article class="card" data-cat="VPS &amp; Hosting" data-text="how to choose a vps for a small business website a practical guide to vps sizing for small business websites: how much cpu, ram and storage you really need, nvme vs ssd, control panels, backups and uptime. vps &amp; hosting">
+<a href="/blog/how-to-choose-a-vps-for-a-small-business-website.html"><img src="/blog/images/choose-vps-small-business.jpg" alt="Server illustration with the title How to Choose a VPS for a Small Business Website" loading="lazy"></a>
+<div class="pad"><div class="meta"><span class="cat">VPS &amp; Hosting</span><span>2026-12-13</span><span>6 min read</span></div>
+<h2><a href="/blog/how-to-choose-a-vps-for-a-small-business-website.html">How to Choose a VPS for a Small Business Website</a></h2>
+<p>A practical guide to VPS sizing for small business websites: how much CPU, RAM and storage you really need, NVMe vs SSD, control panels, backups and uptime.</p>
+<div class="read"><a href="/blog/how-to-choose-a-vps-for-a-small-business-website.html">Read article &rarr;</a></div></div></article><article class="card" data-cat="VPS &amp; Hosting" data-text="cpanel vs plesk vs cyberpanel: which panel should you pick? cpanel, plesk or cyberpanel for your vps? a hands-on comparison of cost, ease of use, wordpress tools, email and who each control panel actually suits. vps &amp; hosting">
+<a href="/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html"><img src="/blog/images/cpanel-vs-plesk-vs-cyberpanel.jpg" alt="Server dashboard illustration comparing cPanel, Plesk and CyberPanel" loading="lazy"></a>
+<div class="pad"><div class="meta"><span class="cat">VPS &amp; Hosting</span><span>2026-12-13</span><span>5 min read</span></div>
+<h2><a href="/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html">cPanel vs Plesk vs CyberPanel: Which Panel Should You Pick?</a></h2>
+<p>cPanel, Plesk or CyberPanel for your VPS? A hands-on comparison of cost, ease of use, WordPress tools, email and who each control panel actually suits.</p>
+<div class="read"><a href="/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html">Read article &rarr;</a></div></div></article></div></section>
+<footer class="site"><div class="wrap">
+<a href="/blog/about.html">About</a> &middot; <a href="/blog/privacy.html">Privacy Policy</a> &middot; <a href="/blog/terms.html">Terms of Service</a><br>
+Aanx Code — web development &amp; server specialist, Indonesia.
+</div></footer>
+<nav class="bottom"><a href="/" class=""><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="/blog/" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Articles</a><a href="/blog/#categories" class=""><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Categories</a><a href="/blog/about.html" class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>About</a></nav>
+<script>(function(){var b=document.getElementById('theme-toggle');function sync(){var light=document.documentElement.dataset.theme==='light';b.setAttribute('aria-pressed',light?'true':'false');b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');var m=document.getElementById('theme-color');if(m)m.content=light?'#eef0f3':'#060b15';}b.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('aanx-theme',next);}catch(e){}sync();});sync();})();</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/blog/sw.js').catch(function(){});}</script>
+</body>
+</html>
