@@ -5,3 +5,8 @@ Web developer and server specialist in Indonesia. English blog with practical gu
 ## Blog
 - How to Choose a VPS for a Small Business Website: https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html
 - cPanel vs Plesk vs CyberPanel: Which Panel Should You Pick?: https://aanx.is-a.dev/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html
+- How to Harden a Fresh Ubuntu VPS in 30 Minutes: https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html
+- WordPress on a VPS: LEMP vs LAMP, Which Is Faster?: https://aanx.is-a.dev/blog/wordpress-on-a-vps-lemp-vs-lamp-which-is-faster.html
+- What 99.9% Uptime Really Means (and What Downtime Costs You): https://aanx.is-a.dev/blog/what-99-9-uptime-really-means.html
+- How to Speed Up WordPress on a Small VPS: https://aanx.is-a.dev/blog/how-to-speed-up-wordpress-on-a-small-vps.html
+- Free SSL with Let's Encrypt: Setup and Auto-Renewal Guide: https://aanx.is-a.dev/blog/free-ssl-with-lets-encrypt-setup-and-auto-renewal-guide.html
