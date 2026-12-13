@@ -1,0 +1,6 @@
+# Aanx Code
+
+Web developer and server specialist in Indonesia. English blog with practical guides on websites, VPS, control panels and server management.
+
+## Blog
+- How to Choose a VPS for a Small Business Website: https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html
