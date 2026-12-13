@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Speed Up WordPress on a Small VPS | Aanx Code Blog</title>
+<meta name="description" content="Speed up WordPress on a small VPS with page cache, Redis, PHP OPcache, WebP images, and plugin cleanup, checked with TTFB and Core Web Vitals.">
+<link rel="canonical" href="https://aanx.is-a.dev/blog/how-to-speed-up-wordpress-on-a-small-vps.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to Speed Up WordPress on a Small VPS | Aanx Code Blog">
+<meta property="og:description" content="Speed up WordPress on a small VPS with page cache, Redis, PHP OPcache, WebP images, and plugin cleanup, checked with TTFB and Core Web Vitals.">
+<meta property="og:url" content="https://aanx.is-a.dev/blog/how-to-speed-up-wordpress-on-a-small-vps.html"><meta property="og:image" content="https://aanx.is-a.dev/blog/images/how-to-speed-up-wordpress-on-a-small-vps.jpg">
+<meta name="theme-color" id="theme-color" content="#060b15">
+<script>(function(){var t=null;try{t=localStorage.getItem('aanx-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.dataset.theme=t;var m=document.getElementById('theme-color');if(m)m.content=(t==='light')?'#eef0f3':'#060b15';})();</script>
+<link rel="manifest" href="/blog/manifest.webmanifest">
+<link rel="icon" href="/blog/images/icon-192.png">
+<link rel="apple-touch-icon" href="/blog/images/icon-192.png">
+<style>
+:root{--bg:#060b15;--panel:#101a2e;--card:#14213a;--card2:#0c1425;--gold:#c9a227;--gold2:#e6c65a;--text:#f2ecdc;--muted:#a9b2c6;--line:#26365a;--headerbg:rgba(13,21,38,.95);--navbg:rgba(13,21,38,.98);--bodytext:#e8e2d2;--shadow:0 10px 30px rgba(0,0,0,.45);--shadow-sm:0 2px 10px rgba(0,0,0,.35);color-scheme:dark}
+html[data-theme="light"]{--bg:#eef0f3;--panel:#ffffff;--card:#ffffff;--card2:#f0f2f5;--gold:#b8912a;--gold2:#8a6d0f;--text:#1c2436;--muted:#5a6478;--line:#e3e6eb;--headerbg:rgba(255,255,255,.96);--navbg:rgba(255,255,255,.98);--bodytext:#2a3247;--shadow:0 2px 12px rgba(20,30,50,.10);--shadow-sm:0 1px 4px rgba(20,30,50,.08);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);transition:background-color .25s,color .25s;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.65;padding-bottom:76px}
+a{color:var(--gold2);text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:var(--headerbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.logo{width:40px;height:40px;border-radius:12px}
+.brand{font-weight:800;letter-spacing:.04em;font-size:19px;color:var(--text)}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+nav.desk{margin-left:auto;display:none;gap:22px;font-weight:600}
+nav.desk a{color:var(--text)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px 24px 22px;margin:20px 0 24px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15}
+.hero h1 span{color:var(--gold2)}
+.hero p{color:var(--muted);max-width:640px;margin-top:10px;font-size:17px}
+.search{margin:22px 0 6px;display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:13px 18px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font-size:16px}.search input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;transition:background-color .2s,color .2s}
+.chip.on{background:var(--gold);color:#14100a;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr;gap:22px;padding-bottom:34px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}nav.desk{display:flex}body{padding-bottom:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s,border-color .15s,background-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+.card .pad{padding:18px 20px 20px}
+.meta{font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.meta .cat{color:var(--gold2);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.card h2{font-size:21px;line-height:1.3;margin-bottom:8px}
+.card h2 a{color:var(--text)}
+.card p{color:var(--muted);font-size:15px}
+.read{margin-top:14px;font-weight:700;font-size:14.5px}
+.empty{color:var(--muted);padding:30px 0;display:none}
+article.page{max-width:800px;margin:20px auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px 22px 16px}@media(max-width:840px){article.page{margin:16px 12px}}@media(min-width:720px){article.page{padding:38px 42px 22px}}
+article.page h1{font-size:clamp(28px,5vw,42px);line-height:1.18;margin:10px 0 14px}
+article.page .cover{width:100%;border-radius:20px;margin:18px 0 8px;border:1px solid var(--line)}
+article.page h2{font-size:24px;margin:34px 0 10px;color:var(--gold2)}
+article.page p{margin:0 0 16px;font-size:17.5px;color:var(--bodytext)}
+.faq{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:34px 0}
+.faq h2{margin-top:0}
+.faq h3{font-size:17px;margin:16px 0 6px}
+.faq p{font-size:16px;color:var(--muted)}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.share a,.share button{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14.5px;cursor:pointer;font-family:inherit}
+.share a:hover,.share button:hover{border-color:var(--gold)}
+.related{max-width:800px;margin:0 auto;padding:6px 18px 30px}
+.related h2{font-size:22px;margin-bottom:16px}
+footer.site{border-top:1px solid var(--line);margin-top:20px;padding:28px 0 34px;color:var(--muted);font-size:14px;text-align:center}
+footer.site a{margin:0 8px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navbg);border-top:1px solid var(--line);box-shadow:0 -2px 12px rgba(20,30,50,.08);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav.bottom a{text-align:center;color:var(--muted);font-size:11.5px;font-weight:600}
+nav.bottom a svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom a.on{color:var(--gold2)}
+@media(min-width:720px){nav.bottom{display:none}}
+.simple{max-width:800px;margin:20px auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px 22px}@media(max-width:840px){.simple{margin:16px 12px}}@media(min-width:720px){.simple{padding:38px 42px}}
+.simple h1{font-size:34px;margin-bottom:16px}
+.simple h2{font-size:21px;color:var(--gold2);margin:26px 0 8px}
+.simple p,.simple li{color:var(--bodytext);font-size:16.5px;margin-bottom:12px}
+.simple ul{padding-left:22px}
+.theme-toggle{margin-left:auto;flex:none;width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--gold2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .15s,background-color .25s,color .25s}
+.theme-toggle:hover{border-color:var(--gold)}
+.theme-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.theme-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .icon-moon{display:none}
+html[data-theme="light"] .theme-toggle .icon-sun{display:none}
+html[data-theme="light"] .theme-toggle .icon-moon{display:block}
+@media(min-width:720px){nav.desk{margin-left:auto}.theme-toggle{margin-left:18px}}
+</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to Speed Up WordPress on a Small VPS", "description": "Speed up WordPress on a small VPS with page cache, Redis, PHP OPcache, WebP images, and plugin cleanup, checked with TTFB and Core Web Vitals.", "image": "https://aanx.is-a.dev/blog/images/how-to-speed-up-wordpress-on-a-small-vps.jpg", "datePublished": "2026-12-13", "mainEntityOfPage": "https://aanx.is-a.dev/blog/how-to-speed-up-wordpress-on-a-small-vps.html", "author": {"@type": "Person", "name": "Aanx Code", "url": "https://aanx.is-a.dev/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can WordPress run well on a 2 GB VPS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for a typical small business site with page cache, Redis, and few plugins. Busy WooCommerce stores may need 4 GB."}}, {"@type": "Question", "name": "Which cache plugin should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use LiteSpeed Cache if your server runs LiteSpeed or OpenLiteSpeed. On Nginx or Apache, WP Super Cache or W3 Total Cache works well. Install only one page cache plugin at a time."}}, {"@type": "Question", "name": "How fast should my WordPress site load?", "acceptedAnswer": {"@type": "Answer", "text": "Aim for a cached TTFB of a few hundred milliseconds and a Largest Contentful Paint under 2.5 seconds on mobile in PageSpeed Insights. Test from a location near your customers, not only from your office."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="/blog/" style="display:flex;align-items:center;gap:14px"><img class="logo" src="/blog/images/icon-192.png" alt="Aanx Code logo">
+<span class="brand">Aanx Code<small>Blog</small></span></a>
+<nav class="desk"><a href="/">Home</a><a href="/blog/">Articles</a><a href="/blog/#categories">Categories</a><a href="/blog/about.html">About</a></nav>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="false" title="Light / dark mode"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<article class="page">
+<div class="meta"><span class="cat">Websites for Small Business</span><span>2026-12-13</span><span>5 min read</span><span>by Aanx Code</span></div>
+<h1>How to Speed Up WordPress on a Small VPS</h1>
+<img class="cover" src="/blog/images/how-to-speed-up-wordpress-on-a-small-vps.jpg" alt="Small business owner checking a slow WordPress site on a phone beside VPS performance charts">
+<p>A bakery owner in Ohio opens her own website on her phone during the morning rush. The homepage takes six seconds to show the menu, the order button appears last, and two customers in line give up and call instead. Her VPS is not broken. It has 2 GB of RAM, WordPress, WooCommerce, and about thirty plugins installed over three years. That is common, and usually fixable without a bigger server. Work through the steps below in order, change one thing at a time, and test after each change.</p><h2>1. Turn on full-page cache first</h2><p>Page cache gives the biggest gain for the least risk. Without it, every visitor forces PHP and MySQL to rebuild the same homepage from scratch. With it, WordPress serves a ready-made HTML file. On a small VPS, use one cache plugin only, such as LiteSpeed Cache on LiteSpeed or OpenLiteSpeed, or WP Super Cache or W3 Total Cache on Nginx or Apache. Enable cache for logged-out visitors, set a sensible lifetime such as 10 hours for normal pages, and exclude cart, checkout, and account pages if you sell online. Clear the cache and check the second load is faster.</p><h2>2. Add Redis object cache</h2><p>Page cache helps visitors, but logged-in users, checkout pages, and the WordPress admin still query the database again and again. Redis stores frequently used database results in memory, so repeated queries return almost instantly. Install Redis on the server, add the Redis Object Cache plugin, and confirm the status shows Connected. On a 2 GB VPS, limit Redis memory, for example to 256 MB, and set an eviction policy such as allkeys-lru so it cannot crowd out PHP and MySQL. If your host already provides Redis or Memcached, use that instead of running both. Watch RAM use for a day after enabling it.</p><h2>3. Use PHP 8.x with OPcache enabled</h2><p>Old PHP versions are slow and no longer receive security fixes. Move to a supported PHP 8.x release, but test first: update plugins and your theme, take a full backup, then switch and check the homepage, contact form, and checkout. Enable OPcache, which keeps compiled PHP code in memory instead of recompiling it on every request. For a small site, opcache.memory_consumption=128 and opcache.max_accelerated_files=10000 are reasonable starting points. Your web server stack also matters here; this comparison explains the practical difference: https://aanx.is-a.dev/blog/wordpress-on-a-vps-lemp-vs-lamp-which-is-faster.html</p><h2>4. Shrink images and serve WebP</h2><p>A single 4 MB photo from a phone can undo all your server tuning. Resize images to the size they actually display at, compress them, and convert them to WebP, which is usually much smaller than JPEG at similar quality. A plugin such as ShortPixel or Imagify can convert existing uploads, or you can convert before uploading. Add width and height attributes so the browser reserves space and the page does not jump while loading. Lazy-load images below the first screen, but do not lazy-load the main hero image, because that delays the largest element visitors see first.</p><h2>5. Remove plugin bloat</h2><p>List every plugin and ask what breaks if it disappears. Delete inactive plugins instead of leaving them installed, and replace heavy all-in-one tools with lighter options when you only use one feature. Page builders, sliders, live chat widgets, and statistics plugins that write to the database on every visit are frequent culprits. Use Query Monitor briefly on a staging copy, or during a quiet hour, to see which plugins add slow queries or load scripts on every page. A script needed only on the contact page should not load on the homepage.</p><h2>6. Clean and tune the database</h2><p>Years of post revisions, expired transients, spam comments, and leftover tables from deleted plugins make queries slower. Back up the database first, then limit post revisions in wp-config.php, delete spam and trashed comments, and clear expired transients. Check that wp_options does not contain huge autoloaded entries from old plugins; autoloaded data is read on every request, so a few megabytes there hurt every page. Make sure MySQL or MariaDB uses InnoDB and has a buffer pool sized for your RAM, not a default copied from a much larger server. Schedule weekly backups stored off the VPS.</p><h2>7. Put Cloudflare in front of the site</h2><p>Cloudflare&#x27;s free plan caches static files such as images, CSS, and JavaScript close to your visitors, which helps a lot if customers are spread across the US or Europe while your VPS sits in one city. Point your DNS to Cloudflare, set SSL mode to Full (Strict) with a valid certificate on the server, and enable Brotli compression. Be careful with aggressive settings: Rocket Loader and automatic minification sometimes break forms or menus, so test the contact form and checkout after switching anything on.</p><h2>8. Measure TTFB and Core Web Vitals</h2><p>Do not rely on how fast the site feels on your office connection. Time to First Byte, or TTFB, shows how long the server takes to start responding; for a cached page it should ideally be a few hundred milliseconds, not several seconds. Test with PageSpeed Insights and WebPageTest from a location near your customers, and look at Largest Contentful Paint, Interaction to Next Paint, and Cumulative Layout Shift. Record the numbers before and after each change in a simple note. If TTFB is fine but loading is still slow, the problem is usually images, fonts, or third-party scripts, not the VPS.</p><h2>9. Know when to upgrade RAM instead</h2><p>Tuning has limits. Upgrade when the server regularly uses swap, PHP workers queue up during normal traffic, MySQL restarts with out-of-memory errors, or the admin stays slow even with cache and Redis running. Check memory with free -h and look at peak use over a week, not a single quiet moment. Moving from 2 GB to 4 GB is often the step that makes WooCommerce, Redis, and a page builder comfortable together. Before paying more, confirm the bottleneck is really RAM and not a single runaway plugin or an unindexed database query that a bigger server would only hide.</p>
+<section class="faq"><h2>Frequently asked questions</h2><h3>Can WordPress run well on a 2 GB VPS?</h3><p>Yes, for a typical small business site with page cache, Redis, and few plugins. Busy WooCommerce stores may need 4 GB.</p><h3>Which cache plugin should I use?</h3><p>Use LiteSpeed Cache if your server runs LiteSpeed or OpenLiteSpeed. On Nginx or Apache, WP Super Cache or W3 Total Cache works well. Install only one page cache plugin at a time.</p><h3>How fast should my WordPress site load?</h3><p>Aim for a cached TTFB of a few hundred milliseconds and a Largest Contentful Paint under 2.5 seconds on mobile in PageSpeed Insights. Test from a location near your customers, not only from your office.</p></section>
+<div class="share">
+<a href="https://wa.me/?text=How to Speed Up WordPress on a Small VPS%20https://aanx.is-a.dev/blog/how-to-speed-up-wordpress-on-a-small-vps.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a href="https://twitter.com/intent/tweet?text=How to Speed Up WordPress on a Small VPS&amp;url=https://aanx.is-a.dev/blog/how-to-speed-up-wordpress-on-a-small-vps.html" target="_blank" rel="noopener">Share on X</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://aanx.is-a.dev/blog/how-to-speed-up-wordpress-on-a-small-vps.html" target="_blank" rel="noopener">Share on LinkedIn</a>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText('https://aanx.is-a.dev/blog/how-to-speed-up-wordpress-on-a-small-vps.html');this.textContent='Link copied'">Copy link</button>
+</div></article>
+<section class="related"><h2>Related articles</h2><div class="grid"><article class="card" data-cat="VPS &amp; Hosting" data-text="how to choose a vps for a small business website a practical guide to vps sizing for small business websites: how much cpu, ram and storage you really need, nvme vs ssd, control panels, backups and uptime. vps &amp; hosting">
+<a href="/blog/how-to-choose-a-vps-for-a-small-business-website.html"><img src="/blog/images/choose-vps-small-business.jpg" alt="Server illustration with the title How to Choose a VPS for a Small Business Website" loading="lazy"></a>
+<div class="pad"><div class="meta"><span class="cat">VPS &amp; Hosting</span><span>2026-12-13</span><span>6 min read</span></div>
+<h2><a href="/blog/how-to-choose-a-vps-for-a-small-business-website.html">How to Choose a VPS for a Small Business Website</a></h2>
+<p>A practical guide to VPS sizing for small business websites: how much CPU, RAM and storage you really need, NVMe vs SSD, control panels, backups and uptime.</p>
+<div class="read"><a href="/blog/how-to-choose-a-vps-for-a-small-business-website.html">Read article &rarr;</a></div></div></article><article class="card" data-cat="VPS &amp; Hosting" data-text="cpanel vs plesk vs cyberpanel: which panel should you pick? cpanel, plesk or cyberpanel for your vps? a hands-on comparison of cost, ease of use, wordpress tools, email and who each control panel actually suits. vps &amp; hosting">
+<a href="/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html"><img src="/blog/images/cpanel-vs-plesk-vs-cyberpanel.jpg" alt="Server dashboard illustration comparing cPanel, Plesk and CyberPanel" loading="lazy"></a>
+<div class="pad"><div class="meta"><span class="cat">VPS &amp; Hosting</span><span>2026-12-13</span><span>5 min read</span></div>
+<h2><a href="/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html">cPanel vs Plesk vs CyberPanel: Which Panel Should You Pick?</a></h2>
+<p>cPanel, Plesk or CyberPanel for your VPS? A hands-on comparison of cost, ease of use, WordPress tools, email and who each control panel actually suits.</p>
+<div class="read"><a href="/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html">Read article &rarr;</a></div></div></article></div></section>
+<footer class="site"><div class="wrap">
+<a href="/blog/about.html">About</a> &middot; <a href="/blog/privacy.html">Privacy Policy</a> &middot; <a href="/blog/terms.html">Terms of Service</a><br>
+Aanx Code — web development &amp; server specialist, Indonesia.
+</div></footer>
+<nav class="bottom"><a href="/" class=""><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="/blog/" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Articles</a><a href="/blog/#categories" class=""><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Categories</a><a href="/blog/about.html" class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>About</a></nav>
+<script>(function(){var b=document.getElementById('theme-toggle');function sync(){var light=document.documentElement.dataset.theme==='light';b.setAttribute('aria-pressed',light?'true':'false');b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');var m=document.getElementById('theme-color');if(m)m.content=light?'#eef0f3':'#060b15';}b.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('aanx-theme',next);}catch(e){}sync();});sync();})();</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/blog/sw.js').catch(function(){});}</script>
+</body>
+</html>
