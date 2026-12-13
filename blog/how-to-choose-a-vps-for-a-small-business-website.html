@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Choose a VPS for a Small Business Website | Aanx Code Blog</title>
+<meta name="description" content="A practical guide to VPS sizing for small business websites: how much CPU, RAM and storage you really need, NVMe vs SSD, control panels, backups and uptime.">
+<link rel="canonical" href="https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to Choose a VPS for a Small Business Website | Aanx Code Blog">
+<meta property="og:description" content="A practical guide to VPS sizing for small business websites: how much CPU, RAM and storage you really need, NVMe vs SSD, control panels, backups and uptime.">
+<meta property="og:url" content="https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html"><meta property="og:image" content="https://aanx.is-a.dev/blog/images/choose-vps-small-business.jpg">
+<meta name="theme-color" content="#0a101e">
+<link rel="manifest" href="/blog/manifest.webmanifest">
+<link rel="icon" href="/blog/images/icon-192.png">
+<link rel="apple-touch-icon" href="/blog/images/icon-192.png">
+<style>
+:root{--bg:#0a101e;--card:#101a2e;--card2:#0d1526;--gold:#c9a227;--gold2:#e6c65a;--text:#f2ecdc;--muted:#a9b2c6;--line:#22304d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.65;padding-bottom:76px}
+a{color:var(--gold2);text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,16,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.logo{width:40px;height:40px;border-radius:12px}
+.brand{font-weight:800;letter-spacing:.04em;font-size:19px;color:var(--text)}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+nav.desk{margin-left:auto;display:none;gap:22px;font-weight:600}
+nav.desk a{color:var(--text)}
+.hero{padding:38px 0 10px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15}
+.hero h1 span{color:var(--gold2)}
+.hero p{color:var(--muted);max-width:640px;margin-top:10px;font-size:17px}
+.search{margin:22px 0 6px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font-size:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 24px}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600}
+.chip.on{background:var(--gold);color:#14100a;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr;gap:22px;padding-bottom:34px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}nav.desk{display:flex}body{padding-bottom:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+.card .pad{padding:18px 20px 20px}
+.meta{font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.meta .cat{color:var(--gold2);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.card h2{font-size:21px;line-height:1.3;margin-bottom:8px}
+.card h2 a{color:var(--text)}
+.card p{color:var(--muted);font-size:15px}
+.read{margin-top:14px;font-weight:700;font-size:14.5px}
+.empty{color:var(--muted);padding:30px 0;display:none}
+article.page{max-width:760px;margin:0 auto;padding:34px 18px 10px}
+article.page h1{font-size:clamp(28px,5vw,42px);line-height:1.18;margin:10px 0 14px}
+article.page .cover{width:100%;border-radius:20px;margin:18px 0 8px;border:1px solid var(--line)}
+article.page h2{font-size:24px;margin:34px 0 10px;color:var(--gold2)}
+article.page p{margin:0 0 16px;font-size:17.5px;color:#e8e2d2}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:34px 0}
+.faq h2{margin-top:0}
+.faq h3{font-size:17px;margin:16px 0 6px}
+.faq p{font-size:16px;color:var(--muted)}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.share a,.share button{background:var(--card);border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14.5px;cursor:pointer;font-family:inherit}
+.share a:hover,.share button:hover{border-color:var(--gold)}
+.related{max-width:760px;margin:0 auto;padding:6px 18px 30px}
+.related h2{font-size:22px;margin-bottom:16px}
+footer.site{border-top:1px solid var(--line);margin-top:20px;padding:28px 0 34px;color:var(--muted);font-size:14px;text-align:center}
+footer.site a{margin:0 8px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,21,38,.97);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav.bottom a{text-align:center;color:var(--muted);font-size:11.5px;font-weight:600}
+nav.bottom a svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom a.on{color:var(--gold2)}
+@media(min-width:720px){nav.bottom{display:none}}
+.simple{max-width:760px;margin:0 auto;padding:36px 18px}
+.simple h1{font-size:34px;margin-bottom:16px}
+.simple h2{font-size:21px;color:var(--gold2);margin:26px 0 8px}
+.simple p,.simple li{color:#e8e2d2;font-size:16.5px;margin-bottom:12px}
+.simple ul{padding-left:22px}
+</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to Choose a VPS for a Small Business Website", "description": "A practical guide to VPS sizing for small business websites: how much CPU, RAM and storage you really need, NVMe vs SSD, control panels, backups and uptime.", "image": "https://aanx.is-a.dev/blog/images/choose-vps-small-business.jpg", "datePublished": "2026-12-13", "mainEntityOfPage": "https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html", "author": {"@type": "Person", "name": "Aanx Code", "url": "https://aanx.is-a.dev/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much RAM does a small business website need on a VPS?", "acceptedAnswer": {"@type": "Answer", "text": "At least 4 GB if you run a control panel like cPanel or Plesk. The panel, database and web server use 1.5 to 2 GB on their own. A small online store is usually happier with 8 GB."}}, {"@type": "Question", "name": "Is NVMe storage worth it for a business website?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. NVMe makes database queries, product search and backups noticeably faster than older SSD storage, and it is standard on most quality VPS plans today."}}, {"@type": "Question", "name": "What uptime should I expect from a VPS?", "acceptedAnswer": {"@type": "Answer", "text": "Aim for 99.9%, which allows roughly 43 minutes of downtime per month. Daily off-server backups matter more than any uptime promise."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="/blog/" style="display:flex;align-items:center;gap:14px"><img class="logo" src="/blog/images/icon-192.png" alt="Aanx Code logo">
+<span class="brand">Aanx Code<small>Blog</small></span></a>
+<nav class="desk"><a href="/">Home</a><a href="/blog/">Articles</a><a href="/blog/#categories">Categories</a><a href="/blog/about.html">About</a></nav>
+</div></header>
+<article class="page">
+<div class="meta"><span class="cat">VPS &amp; Hosting</span><span>2026-12-13</span><span>6 min read</span><span>by Aanx Code</span></div>
+<h1>How to Choose a VPS for a Small Business Website</h1>
+<img class="cover" src="/blog/images/choose-vps-small-business.jpg" alt="Server illustration with the title How to Choose a VPS for a Small Business Website">
+<p>Most small business websites do not need a big server. They need the right server. After years of installing panels and handing VPS machines over to clients, I see the same two mistakes again and again: buying far more power than the site will ever use, or saving a few dollars a month and ending up with a site that crawls every time a customer opens it.</p><p>This guide walks through the five decisions that actually matter — CPU, RAM, storage, control panel, and backups — with concrete numbers you can use when comparing plans.</p><h2>Start with what your website actually does</h2><p>A five-page company profile with a contact form is a completely different workload from a WooCommerce store with 2,000 products. Before looking at any plan, answer three questions: How many visitors do you get on a busy day? Does the site take orders or bookings? And does anything run in the background, like imports, reports, or email campaigns?</p><p>As a rough map: a brochure site with under 500 visits a day runs comfortably on 2 CPU cores and 4 GB of RAM. A small online store with a few hundred products and steady orders usually wants 4 cores and 8 GB. Anything with heavy search, multiple stores, or busy checkout peaks should start at 6 cores and 16 GB and scale from there.</p><h2>CPU and RAM: where the money should go</h2><p>For WordPress and most PHP sites, RAM is usually the first wall you hit. Every visitor request loads PHP, the database, and your plugins into memory. When RAM runs out, the server starts swapping to disk and everything feels broken, even if the CPU looks fine.</p><p>A practical rule: never run a business site with a control panel on less than 4 GB of RAM. The panel itself, the database, and the web server can easily take 1.5 to 2 GB before your first visitor arrives. With 4 GB total, your site still has breathing room. With 2 GB, one traffic spike or one heavy plugin update can take the site down.</p><p>CPU matters most at checkout, search, and admin screens. Two modern cores handle a brochure site easily. Stores doing real order volume feel the difference between 2 and 4 cores every single day, especially in wp-admin.</p><h2>Storage: NVMe first, size second</h2><p>Choose NVMe storage whenever it is offered. Compared with older SSD or spinning disks, NVMe makes database queries, product searches, and backups noticeably faster, and it is now standard on most decent VPS plans.</p><p>For size, most small business sites use far less than they expect. A typical WordPress site with images sits between 2 and 10 GB. Even a store with thousands of product photos rarely passes 50 GB. A 100 to 200 GB disk is generous for almost every small business, and the extra room is useful for backups kept on the server. Paying for 400 GB you will never fill is money that would work harder as RAM.</p><h2>Control panel: cPanel, Plesk, or free panels</h2><p>If you are not a Linux administrator, a control panel is worth it. cPanel is the most familiar name and the easiest to find help for, but its licence is the most expensive. Plesk is a strong alternative, often cheaper, with a cleaner interface and good WordPress tooling. Free panels such as CyberPanel can work well, but you take on more responsibility when something breaks.</p><p>My honest advice: if the website earns money, use cPanel or Plesk and treat the licence as insurance. If it is a side project and you enjoy tinkering, a free panel is fine. Either way, ask who will update the server, watch security patches, and restore it at 2 a.m. when something fails. That person matters more than the panel logo.</p><h2>Uptime, backups, and the boring things that save you</h2><p>Providers love quoting uptime. The number to aim for is 99.9%, which still allows about 43 minutes of downtime a month. Anything promising 100% is marketing. What protects you is not the promise, it is the backup: automatic, at least daily, and stored somewhere other than the same server.</p><p>Before buying, confirm four things in writing: daily backups are included or available, you can restore them yourself, the server location is close to your customers, and support answers in hours, not days. A cheap VPS in the wrong continent will feel slow no matter how big it is.</p><h2>Managed or unmanaged: who runs the server?</h2><p>One more decision hides inside every VPS plan: managed or unmanaged. With an unmanaged VPS you get root access and full responsibility — updates, security patches, firewall rules, and fixing things when they break. It is cheaper and flexible, and it is the right choice if you or your developer genuinely enjoy Linux administration.</p><p>A managed VPS costs more because the provider, or a freelancer like me, handles that work for you. For most small business owners, managed is the honest recommendation. The price difference is usually smaller than one hour of lost sales during an outage nobody knew how to fix. Whichever you choose, write down who is responsible for updates and restores before you buy, not after the first incident.</p><h2>Location and latency</h2><p>Finally, pick a data center near your customers. A server in the same country or region typically answers in 20 to 60 milliseconds, while one on another continent can take 150 to 250 milliseconds before the page even starts loading. No amount of CPU fixes distance. If your customers are in the United States, host in the United States; if they are spread across Europe, a central European location such as Germany or the Netherlands is a safe default.</p><h2>A simple buying checklist</h2><p>For most small business websites, this specification is the sweet spot: 2 to 4 CPU cores, 4 to 8 GB of RAM, 100 to 200 GB of NVMe storage, cPanel or Plesk, daily off-server backups, and a data center near your customers. Start there, watch real usage for a month, and upgrade only the part that is actually full.</p><p>That is exactly how I set up client servers at Aanx Code: sized to the business, tuned for stability, and handed over with the panel configured and backups running. If you would rather not guess, <a href="/">my server setup and management service is listed on my profile</a>, and the hardening and tuning scripts I use are available on <a href="https://aanx.gumroad.com/">Gumroad</a>.</p>
+<section class="faq"><h2>Frequently asked questions</h2><h3>How much RAM does a small business website need on a VPS?</h3><p>At least 4 GB if you run a control panel like cPanel or Plesk. The panel, database and web server use 1.5 to 2 GB on their own. A small online store is usually happier with 8 GB.</p><h3>Is NVMe storage worth it for a business website?</h3><p>Yes. NVMe makes database queries, product search and backups noticeably faster than older SSD storage, and it is standard on most quality VPS plans today.</p><h3>What uptime should I expect from a VPS?</h3><p>Aim for 99.9%, which allows roughly 43 minutes of downtime per month. Daily off-server backups matter more than any uptime promise.</p></section>
+<div class="share">
+<a href="https://wa.me/?text=How to Choose a VPS for a Small Business Website%20https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a href="https://twitter.com/intent/tweet?text=How to Choose a VPS for a Small Business Website&amp;url=https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html" target="_blank" rel="noopener">Share on X</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html" target="_blank" rel="noopener">Share on LinkedIn</a>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText('https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html');this.textContent='Link copied'">Copy link</button>
+</div></article>
+
+<footer class="site"><div class="wrap">
+<a href="/blog/about.html">About</a> &middot; <a href="/blog/privacy.html">Privacy Policy</a> &middot; <a href="/blog/terms.html">Terms of Service</a><br>
+Aanx Code — web development &amp; server specialist, Indonesia.
+</div></footer>
+<nav class="bottom"><a href="/" class=""><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="/blog/" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Articles</a><a href="/blog/#categories" class=""><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Categories</a><a href="/blog/about.html" class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>About</a></nav>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/blog/sw.js').catch(function(){});}</script>
+</body>
+</html>
