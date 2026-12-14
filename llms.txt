@@ -3,6 +3,9 @@
 Web developer and server specialist in Indonesia. English blog with practical guides on websites, VPS, control panels and server management.
 
 ## Blog
+- Telegram Store Bot vs WhatsApp Bot: Which Fits Your Shop?: https://aanx.is-a.dev/blog/telegram-store-bot-vs-whatsapp-bot-which-fits-your-shop.html
+- How Much Does a Small Business Website Really Cost in 2027?: https://aanx.is-a.dev/blog/how-much-does-a-small-business-website-really-cost-in-2027.html
+- 7 Server Security Mistakes That Get Small Sites Hacked: https://aanx.is-a.dev/blog/7-server-security-mistakes-that-get-small-sites-hacked.html
 - How to Choose a VPS for a Small Business Website: https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html
 - cPanel vs Plesk vs CyberPanel: Which Panel Should You Pick?: https://aanx.is-a.dev/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html
 - How to Harden a Fresh Ubuntu VPS in 30 Minutes: https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html
