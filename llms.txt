@@ -3,6 +3,9 @@
 Web developer and server specialist in Indonesia. English blog with practical guides on websites, VPS, control panels and server management.
 
 ## Blog
+- Cloudflare Workers for Small Business: Bots and APIs Without a Server: https://aanx.is-a.dev/blog/cloudflare-workers-for-small-business-bots-and-apis-without-a-server.html
+- How to Pick a Domain Name for Your Business Website: https://aanx.is-a.dev/blog/how-to-pick-a-domain-name-for-your-business-website.html
+- Managed vs Unmanaged VPS: What You Actually Pay For: https://aanx.is-a.dev/blog/managed-vs-unmanaged-vps-what-you-actually-pay-for.html
 - Telegram Store Bot vs WhatsApp Bot: Which Fits Your Shop?: https://aanx.is-a.dev/blog/telegram-store-bot-vs-whatsapp-bot-which-fits-your-shop.html
 - How Much Does a Small Business Website Really Cost in 2027?: https://aanx.is-a.dev/blog/how-much-does-a-small-business-website-really-cost-in-2027.html
 - 7 Server Security Mistakes That Get Small Sites Hacked: https://aanx.is-a.dev/blog/7-server-security-mistakes-that-get-small-sites-hacked.html
