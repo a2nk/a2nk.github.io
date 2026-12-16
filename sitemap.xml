@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://aanx.is-a.dev/</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://aanx.is-a.dev/blog/</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/about.html</loc></url>
+<url><loc>https://aanx.is-a.dev/blog/about.html</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://aanx.is-a.dev/blog/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://aanx.is-a.dev/blog/terms.html</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/how-to-back-up-a-vps-properly-and-test-the-restore.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/woocommerce-on-a-vps-sizing-caching-and-checkout-speed.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/cyberpanel-vs-aapanel-free-panels-compared-honestly.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/cloudflare-workers-for-small-business-bots-and-apis-without-a-server.html</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/how-to-pick-a-domain-name-for-your-business-website.html</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/managed-vs-unmanaged-vps-what-you-actually-pay-for.html</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/telegram-store-bot-vs-whatsapp-bot-which-fits-your-shop.html</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/how-much-does-a-small-business-website-really-cost-in-2027.html</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/7-server-security-mistakes-that-get-small-sites-hacked.html</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/wordpress-on-a-vps-lemp-vs-lamp-which-is-faster.html</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/what-99-9-uptime-really-means.html</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/how-to-speed-up-wordpress-on-a-small-vps.html</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/free-ssl-with-lets-encrypt-setup-and-auto-renewal-guide.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://aanx.is-a.dev/blog/how-to-back-up-a-vps-properly-and-test-the-restore.html</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/how-to-back-up-a-vps-properly-and-test-the-restore.jpg</image:loc><image:title>How to Back Up a VPS Properly (and Test the Restore)</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/woocommerce-on-a-vps-sizing-caching-and-checkout-speed.html</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/woocommerce-on-a-vps-sizing-caching-and-checkout-speed.jpg</image:loc><image:title>WooCommerce on a VPS: Sizing, Caching, and Checkout Speed</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/cyberpanel-vs-aapanel-free-panels-compared-honestly.html</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/cyberpanel-vs-aapanel-free-panels-compared-honestly.jpg</image:loc><image:title>CyberPanel vs aaPanel: Free Panels Compared Honestly</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/cloudflare-workers-for-small-business-bots-and-apis-without-a-server.html</loc><lastmod>2026-12-15</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/cloudflare-workers-for-small-business-bots-and-apis-without-a-server.jpg</image:loc><image:title>Cloudflare Workers for Small Business: Bots and APIs Without a Server</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/how-to-pick-a-domain-name-for-your-business-website.html</loc><lastmod>2026-12-15</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/how-to-pick-a-domain-name-for-your-business-website.jpg</image:loc><image:title>How to Pick a Domain Name for Your Business Website</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/managed-vs-unmanaged-vps-what-you-actually-pay-for.html</loc><lastmod>2026-12-15</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/managed-vs-unmanaged-vps-what-you-actually-pay-for.jpg</image:loc><image:title>Managed vs Unmanaged VPS: What You Actually Pay For</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/telegram-store-bot-vs-whatsapp-bot-which-fits-your-shop.html</loc><lastmod>2026-12-14</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/telegram-store-bot-vs-whatsapp-bot-which-fits-your-shop.jpg</image:loc><image:title>Telegram Store Bot vs WhatsApp Bot: Which Fits Your Shop?</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/how-much-does-a-small-business-website-really-cost-in-2027.html</loc><lastmod>2026-12-14</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/how-much-does-a-small-business-website-really-cost-in-2027.jpg</image:loc><image:title>How Much Does a Small Business Website Really Cost in 2027?</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/7-server-security-mistakes-that-get-small-sites-hacked.html</loc><lastmod>2026-12-14</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/7-server-security-mistakes-that-get-small-sites-hacked.jpg</image:loc><image:title>7 Server Security Mistakes That Get Small Sites Hacked</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/how-to-choose-a-vps-for-a-small-business-website.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/choose-vps-small-business.jpg</image:loc><image:title>How to Choose a VPS for a Small Business Website</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/cpanel-vs-plesk-vs-cyberpanel-which-panel-should-you-pick.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/cpanel-vs-plesk-vs-cyberpanel.jpg</image:loc><image:title>cPanel vs Plesk vs CyberPanel: Which Panel Should You Pick?</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/how-to-harden-a-fresh-ubuntu-vps-in-30-minutes.jpg</image:loc><image:title>How to Harden a Fresh Ubuntu VPS in 30 Minutes</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/wordpress-on-a-vps-lemp-vs-lamp-which-is-faster.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/wordpress-on-a-vps-lemp-vs-lamp-which-is-faster.jpg</image:loc><image:title>WordPress on a VPS: LEMP vs LAMP, Which Is Faster?</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/what-99-9-uptime-really-means.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/what-99-9-uptime-really-means.jpg</image:loc><image:title>What 99.9% Uptime Really Means (and What Downtime Costs You)</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/how-to-speed-up-wordpress-on-a-small-vps.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/how-to-speed-up-wordpress-on-a-small-vps.jpg</image:loc><image:title>How to Speed Up WordPress on a Small VPS</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/free-ssl-with-lets-encrypt-setup-and-auto-renewal-guide.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/free-ssl-with-lets-encrypt-setup-and-auto-renewal-guide.jpg</image:loc><image:title>Free SSL with Let&#x27;s Encrypt: Setup and Auto-Renewal Guide</image:title></image:image></url>
 </urlset>
