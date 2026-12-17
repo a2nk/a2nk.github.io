@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<url><loc>https://aanx.is-a.dev/</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://aanx.is-a.dev/blog/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://aanx.is-a.dev/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://aanx.is-a.dev/blog/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://aanx.is-a.dev/blog/about.html</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://aanx.is-a.dev/blog/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://aanx.is-a.dev/blog/terms.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://aanx.is-a.dev/blog/email-on-your-own-server-vs-google-workspace-cost-and-deliverability.html</loc><lastmod>2026-12-17</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/email-on-your-own-server-vs-google-workspace-cost-and-deliverability.jpg</image:loc><image:title>Email on Your Own Server vs Google Workspace: Cost and Deliverability</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/how-to-migrate-a-website-to-a-new-vps-without-downtime.html</loc><lastmod>2026-12-17</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/how-to-migrate-a-website-to-a-new-vps-without-downtime.jpg</image:loc><image:title>How to Migrate a Website to a New VPS Without Downtime</image:title></image:image></url>
+<url><loc>https://aanx.is-a.dev/blog/fail2ban-firewalls-and-updates-small-server-security-checklist.html</loc><lastmod>2026-12-17</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/fail2ban-firewalls-and-updates-small-server-security-checklist.jpg</image:loc><image:title>Fail2ban, Firewalls, and Updates: A Small Server Security Checklist</image:title></image:image></url>
 <url><loc>https://aanx.is-a.dev/blog/how-to-back-up-a-vps-properly-and-test-the-restore.html</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/how-to-back-up-a-vps-properly-and-test-the-restore.jpg</image:loc><image:title>How to Back Up a VPS Properly (and Test the Restore)</image:title></image:image></url>
 <url><loc>https://aanx.is-a.dev/blog/woocommerce-on-a-vps-sizing-caching-and-checkout-speed.html</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/woocommerce-on-a-vps-sizing-caching-and-checkout-speed.jpg</image:loc><image:title>WooCommerce on a VPS: Sizing, Caching, and Checkout Speed</image:title></image:image></url>
 <url><loc>https://aanx.is-a.dev/blog/cyberpanel-vs-aapanel-free-panels-compared-honestly.html</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://aanx.is-a.dev/blog/images/cyberpanel-vs-aapanel-free-panels-compared-honestly.jpg</image:loc><image:title>CyberPanel vs aaPanel: Free Panels Compared Honestly</image:title></image:image></url>

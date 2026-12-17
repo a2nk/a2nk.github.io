@@ -8,6 +8,9 @@
 
 ## Blog
 - [Aanx Code Blog](https://aanx.is-a.dev/blog/): practical English guides on websites, VPS, control panels and server management for small businesses.
+- [Email on Your Own Server vs Google Workspace: Cost and Deliverability](https://aanx.is-a.dev/blog/email-on-your-own-server-vs-google-workspace-cost-and-deliverability.html): Own-server email vs Google Workspace for a small business: real costs, SPF/DKIM/DMARC, IP reputation, and when free mailboxes backfire.
+- [How to Migrate a Website to a New VPS Without Downtime](https://aanx.is-a.dev/blog/how-to-migrate-a-website-to-a-new-vps-without-downtime.html): Migrate a website to a new VPS without downtime: lower DNS TTL, copy and test first, sync changes, then switch with a rollback plan.
+- [Fail2ban, Firewalls, and Updates: A Small Server Security Checklist](https://aanx.is-a.dev/blog/fail2ban-firewalls-and-updates-small-server-security-checklist.html): A practical small server security checklist: Fail2ban jails, firewall rules, automatic updates, SSH keys, and logs worth checking weekly.
 - [How to Back Up a VPS Properly (and Test the Restore)](https://aanx.is-a.dev/blog/how-to-back-up-a-vps-properly-and-test-the-restore.html): How to back up a VPS properly: what to copy, where to store it, retention that works, and the restore test most owners skip.
 - [WooCommerce on a VPS: Sizing, Caching, and Checkout Speed](https://aanx.is-a.dev/blog/woocommerce-on-a-vps-sizing-caching-and-checkout-speed.html): WooCommerce on a VPS sized right: RAM and CPU by product count, what to cache, what never to cache, and a faster checkout.
 - [CyberPanel vs aaPanel: Free Panels Compared Honestly](https://aanx.is-a.dev/blog/cyberpanel-vs-aapanel-free-panels-compared-honestly.html): CyberPanel vs aaPanel compared from real installs: speed, WordPress, email, security history, and which free panel fits you.
