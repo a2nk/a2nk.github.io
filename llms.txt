@@ -8,6 +8,9 @@
 
 ## Blog
 - [Aanx Code Blog](https://aanx.is-a.dev/blog/): practical English guides on websites, VPS, control panels and server management for small businesses.
+- [VPS vs Shared Hosting vs Cloud: An Honest Cost Comparison](https://aanx.is-a.dev/blog/vps-vs-shared-hosting-vs-cloud-honest-cost-comparison.html): VPS vs shared hosting vs cloud compared on real yearly cost, limits, and who should pay for what as a small business site grows.
+- [How to Add a WhatsApp Order Button to Your Website](https://aanx.is-a.dev/blog/how-to-add-whatsapp-order-button-to-your-website.html): Add a WhatsApp order button to your website with a prefilled message, correct placement, and tracking that shows which pages bring orders.
+- [Redis Object Cache for WordPress: When It Helps, When It Doesn't](https://aanx.is-a.dev/blog/redis-object-cache-for-wordpress-when-it-helps.html): Redis object cache for WordPress explained plainly: which sites gain speed, how to set it up safely, and when it adds cost for nothing.
 - [Email on Your Own Server vs Google Workspace: Cost and Deliverability](https://aanx.is-a.dev/blog/email-on-your-own-server-vs-google-workspace-cost-and-deliverability.html): Own-server email vs Google Workspace for a small business: real costs, SPF/DKIM/DMARC, IP reputation, and when free mailboxes backfire.
 - [How to Migrate a Website to a New VPS Without Downtime](https://aanx.is-a.dev/blog/how-to-migrate-a-website-to-a-new-vps-without-downtime.html): Migrate a website to a new VPS without downtime: lower DNS TTL, copy and test first, sync changes, then switch with a rollback plan.
 - [Fail2ban, Firewalls, and Updates: A Small Server Security Checklist](https://aanx.is-a.dev/blog/fail2ban-firewalls-and-updates-small-server-security-checklist.html): A practical small server security checklist: Fail2ban jails, firewall rules, automatic updates, SSH keys, and logs worth checking weekly.
