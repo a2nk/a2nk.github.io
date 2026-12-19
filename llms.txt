@@ -8,6 +8,9 @@
 
 ## Blog
 - [Aanx Code Blog](https://aanx.is-a.dev/blog/): practical English guides on websites, VPS, control panels and server management for small businesses.
+- [How to Choose a Payment Gateway for a Small Online Store](https://aanx.is-a.dev/blog/how-to-choose-payment-gateway-small-online-store.html): How to choose a payment gateway for a small online store: real fees, payout timing, chargebacks, and the checkout details that decide sales.
+- [WordPress Multisite vs Separate Installs for Client Sites](https://aanx.is-a.dev/blog/wordpress-multisite-vs-separate-installs-client-sites.html): WordPress Multisite vs separate installs for client sites: shared updates, isolation, backups, and when one network becomes a liability.
+- [How to Monitor Uptime and Get Alerted Before Customers Notice](https://aanx.is-a.dev/blog/how-to-monitor-uptime-and-get-alerted.html): How to monitor uptime and get alerted before customers notice: check intervals, false alarms, SSL expiry, and alerts you will actually see.
 - [VPS vs Shared Hosting vs Cloud: An Honest Cost Comparison](https://aanx.is-a.dev/blog/vps-vs-shared-hosting-vs-cloud-honest-cost-comparison.html): VPS vs shared hosting vs cloud compared on real yearly cost, limits, and who should pay for what as a small business site grows.
 - [How to Add a WhatsApp Order Button to Your Website](https://aanx.is-a.dev/blog/how-to-add-whatsapp-order-button-to-your-website.html): Add a WhatsApp order button to your website with a prefilled message, correct placement, and tracking that shows which pages bring orders.
 - [Redis Object Cache for WordPress: When It Helps, When It Doesn't](https://aanx.is-a.dev/blog/redis-object-cache-for-wordpress-when-it-helps.html): Redis object cache for WordPress explained plainly: which sites gain speed, how to set it up safely, and when it adds cost for nothing.
