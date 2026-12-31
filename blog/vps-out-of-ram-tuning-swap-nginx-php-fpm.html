@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Your 2 GB VPS Runs Out of RAM (Swap, Nginx, PHP-FPM Tuning) | Aanx Code Blog</title>
+  <meta name="description" content="Stop random 502 errors and OOM kills on a 2 GB VPS by checking real memory usage, adding sensible swap, and right-sizing PHP-FPM, Nginx, and MySQL.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="https://aanx.is-a.dev/blog/images/icon-192.png">
+  <link rel="apple-touch-icon" href="https://aanx.is-a.dev/blog/images/icon-192.png">
+  <meta property="og:image" content="https://aanx.is-a.dev/blog/images/vps-out-of-ram-tuning-swap-nginx-php-fpm.jpg">
+  <meta name="twitter:image" content="https://aanx.is-a.dev/blog/images/vps-out-of-ram-tuning-swap-nginx-php-fpm.jpg">
+  <link rel="canonical" href="https://aanx.is-a.dev/blog/vps-out-of-ram-tuning-swap-nginx-php-fpm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why Your 2 GB VPS Runs Out of RAM (And How to Tune Swap, Nginx, and PHP-FPM)">
+  <meta property="og:description" content="Diagnose OOM kills and stop 502 Bad Gateway errors on a 2 GB VPS with swap tuning, pm.max_children math, and lean Nginx settings.">
+  <meta property="og:url" content="https://aanx.is-a.dev/blog/vps-out-of-ram-tuning-swap-nginx-php-fpm.html">
+  <meta property="og:site_name" content="Aanx Code Blog">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:section" content="VPS & Hosting">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Your 2 GB VPS Runs Out of RAM (And How to Tune Swap, Nginx, and PHP-FPM)">
+  <meta name="twitter:description" content="Stop random 502 errors and OOM kills on a 2 GB VPS by tuning swap, PHP-FPM workers, Nginx, and MySQL memory limits.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Why Your 2 GB VPS Runs Out of RAM (And How to Tune Swap, Nginx, and PHP-FPM)",
+    "description": "Stop random 502 errors and OOM kills on a 2 GB VPS by checking real memory usage, adding sensible swap, and right-sizing PHP-FPM, Nginx, and MySQL.",
+    "author": { "@type": "Organization", "name": "Aanx Code" },
+    "publisher": { "@type": "Organization", "name": "Aanx Code", "url": "https://aanx.is-a.dev/" },
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "mainEntityOfPage": "https://aanx.is-a.dev/blog/vps-out-of-ram-tuning-swap-nginx-php-fpm.html",
+    "articleSection": "VPS & Hosting"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is upgrading to a 4 GB VPS always better than tuning?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not always. If misconfigured worker counts caused the crash, upgrading only buys a few extra seconds before a bigger burst hits the same ceiling. Tune first, then upgrade when steady-state usage genuinely needs it." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a swap file wear out my VPS NVMe drive?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only if the server is constantly swapping under normal load. When swap sits mostly empty and only catches occasional spikes, modern SSD and NVMe wear is negligible." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do I get 502 errors right after enabling cache plugins or backups?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Backup scripts and uncached crawl spikes temporarily increase PHP memory usage. Scheduling backups during low-traffic hours and limiting pm.max_children prevents them from colliding with real visitors." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #060b15;
+      --panel: #101a2e;
+      --card: #14213a;
+      --card-2: #0c1425;
+      --gold: #c9a227;
+      --gold-2: #e6c65a;
+      --text: #f2ecdc;
+      --muted: #a9b2c6;
+      --border: #26365a;
+      --code-bg: #09101f;
+    }
+    html[data-theme="light"] {
+      --bg: #eef0f3;
+      --panel: #ffffff;
+      --card: #ffffff;
+      --card-2: #f0f2f5;
+      --gold: #b8912a;
+      --gold-2: #8a6d0f;
+      --text: #1c2436;
+      --muted: #5a6478;
+      --border: #e3e6eb;
+      --code-bg: #141c2b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--gold-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+    }
+    .brand img.logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      object-fit: fill;
+      display: block;
+      box-shadow: inset 0 1px 0 0 #fff, 0 1px 2px 0 rgba(20, 30, 50, 0.07), 0 8px 20px 0 rgba(20, 30, 50, 0.1);
+    }
+    .brand-badge {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--gold);
+      color: var(--gold-2);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .theme-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    main { padding: 36px 0 56px; }
+    .article-shell {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .breadcrumb a { color: var(--muted); }
+    .breadcrumb span { margin: 0 6px; }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .cat-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      border: 1px solid var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+    .cover-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0 0 26px;
+      border: 1px solid var(--border);
+      background: #0a1224;
+    }
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .rel-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: #0a1224;
+    }
+    .rel-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .article-body p {
+      margin-bottom: 18px;
+      font-size: 16.5px;
+    }
+    .article-body h2 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 34px 0 12px;
+      padding-top: 8px;
+      color: var(--text);
+    }
+    .article-body h3 {
+      font-size: 17px;
+      margin: 18px 0 6px;
+      color: var(--text);
+    }
+    .article-body ul, .article-body ol {
+      margin: 0 0 18px 22px;
+    }
+    .article-body li { margin-bottom: 8px; }
+    pre {
+      background: var(--code-bg);
+      color: #e8eef8;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+    }
+    p code, li code {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .faq-section {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .faq-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; }
+    .faq-item p { margin: 0; font-size: 15px; color: var(--muted); }
+    .share-bar {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .share-label { font-size: 13px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+    .share-btn {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .share-btn:hover { border-color: var(--gold); color: var(--gold-2); text-decoration: none; }
+    .related-wrap { max-width: 820px; margin: 30px auto 0; }
+    .related-wrap h2 { font-size: 20px; margin-bottom: 16px; }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .rel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rel-card .rel-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+    }
+    .rel-card h3 { font-size: 17px; line-height: 1.35; }
+    .rel-card p { font-size: 14px; color: var(--muted); }
+    .rel-link { font-size: 13.5px; font-weight: 600; color: var(--gold-2); }
+    footer {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 40px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--text); }
+    @media (max-width: 680px) {
+      .article-shell { padding: 24px 20px; }
+      .related-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.active) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="https://aanx.is-a.dev/blog/">
+        <img class="logo" src="https://aanx.is-a.dev/blog/images/icon-192.png" width="40" height="40" decoding="async" alt="Aanx Code logo">
+        <span>Aanx Code</span>
+        <span class="brand-badge">BLOG</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="https://aanx.is-a.dev/">Home</a>
+        <a class="active" href="https://aanx.is-a.dev/blog/">Articles</a>
+        <a href="https://aanx.is-a.dev/blog/#categories">Categories</a>
+        <a href="https://aanx.is-a.dev/blog/about.html">About</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://aanx.is-a.dev/">Home</a><span>›</span>
+        <a href="https://aanx.is-a.dev/blog/">Blog</a><span>›</span>
+        <span>VPS &amp; Hosting</span>
+      </nav>
+
+      <div class="meta-row">
+        <span class="cat-pill">VPS &amp; Hosting</span>
+        <span>2026-12-31</span>
+        <span>·</span>
+        <span>5 min read</span>
+        <span>·</span>
+        <span>by <a href="https://aanx.is-a.dev/">Aanx Code</a></span>
+      </div>
+
+      <h1>Why Your 2 GB VPS Runs Out of RAM (And How to Tune Swap, Nginx, and PHP-FPM)</h1>
+
+      <figure class="cover-wrap">
+        <img src="/blog/images/vps-out-of-ram-tuning-swap-nginx-php-fpm.jpg" alt="Minimalist dark navy and gold isometric illustration of server RAM modules and a balanced load gauge" width="1200" height="675" decoding="async">
+      </figure>
+
+      <div class="article-body">
+        <p>A few weeks ago I got a message about a small business site throwing random <code>502 Bad Gateway</code> errors right around lunch hour. Traffic hadn't even doubled. When I ran <code>dmesg -T | grep -i oom</code>, the Linux kernel had been quietly killing PHP-FPM and MySQL processes just to stay alive.</p>
+<p><strong>Short answer: a 2 GB VPS usually runs out of RAM because PHP-FPM, Nginx, and MySQL defaults assume a bigger server. Check real usage, add a modest swap safety net, and right-size workers to stop OOM kills and random 502 errors.</strong></p>
+
+        <p>On a 2 GB VPS, you rarely run out of CPU first. You almost always run out of memory because default configs assume a much bigger machine.</p>
+
+        <h2>Check what is actually eating your RAM</h2>
+        <p>Before tweaking anything, capture a snapshot while the server is busy instead of guessing:</p>
+        <pre><code>free -h
+ps aux --sort=-%mem | head -n 15</code></pre>
+        <p>Pay attention to the <code>available</code> column in <code>free -h</code>, not just <code>free</code>. Linux uses idle RAM for disk caching, which it drops instantly when an app needs it. The real danger is when <code>available</code> hovers near zero and the kernel starts killing processes.</p>
+
+        <h2>Add a safety-net swap file</h2>
+        <p>Swap won't turn a 2 GB server into a 4 GB one, and you never want your database thrashing on disk. Still, a 2 GB swap file acts like a seatbelt during short traffic spikes or backup jobs:</p>
+        <pre><code>sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab</code></pre>
+        <p>Lowering <code>vm.swappiness</code> to <code>10</code> keeps Linux from touching swap until RAM genuinely gets tight:</p>
+        <pre><code>sudo sysctl vm.swappiness=10
+echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.d/99-swap.conf</code></pre>
+
+        <h2>Right-size PHP-FPM instead of leaving defaults</h2>
+        <p>This is where most 2 GB servers fall over. One PHP-FPM worker handling WordPress or Laravel easily uses 40 MB to 80 MB of RAM. If <code>pm.max_children</code> is set to 50, a burst of bot crawlers spawns dozens of workers and blows straight past 2 GB.</p>
+        <p>Measure your average worker size first, then calculate conservatively:</p>
+        <ul>
+          <li><strong>Total RAM:</strong> ~2048 MB</li>
+          <li><strong>Reserve for OS, Nginx, and database/cache:</strong> ~1000–1200 MB</li>
+          <li><strong>Remaining for PHP-FPM:</strong> ~800 MB</li>
+          <li><strong>Worker limit:</strong> If one worker averages ~65 MB, set <code>pm.max_children = 10</code> or <code>12</code> (with <code>pm = dynamic</code> or <code>pm = ondemand</code> for low-traffic sites).</li>
+        </ul>
+        <p>Fewer workers queueing briefly feels way better to visitors than the entire database crashing with a 502 error.</p>
+
+        <h2>Keep Nginx and MySQL lean</h2>
+        <p>Nginx itself barely sips memory. Keep <code>worker_processes auto;</code> (usually 1 or 2 on small VPS tiers), turn on static asset caching headers for images, CSS, and JS, and rate-limit aggressive scrapers so PHP never wakes up for obvious junk requests.</p>
+        <p>If you also run MySQL or MariaDB on the same box, cap <code>innodb_buffer_pool_size</code> around <code>512M</code> on a 2 GB machine so it leaves breathing room for everything else.</p>
+
+        <section class="faq-section">
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Is upgrading to a 4 GB VPS always better than tuning?</h3>
+            <p>Not always. If misconfigured worker counts caused the crash, upgrading just buys you a few extra seconds before a bigger burst hits the same ceiling. Tune first, then upgrade when steady-state usage genuinely needs it.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does a swap file wear out my VPS NVMe drive?</h3>
+            <p>Only if the server is constantly swapping under normal load. When swap sits mostly empty and only catches occasional spikes, modern SSD/NVMe wear is negligible.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why do I get 502 errors right after enabling cache plugins or backups?</h3>
+            <p>Backup scripts and uncached crawl spikes temporarily increase PHP memory usage. Scheduling backups during low-traffic hours and limiting <code>pm.max_children</code> prevents them from colliding with real visitors.</p>
+          </div>
+        </section>
+
+        <div class="share-bar">
+          <span class="share-label">Share:</span>
+          <a class="share-btn" href="https://wa.me/?text=Why%20Your%202%20GB%20VPS%20Runs%20Out%20of%20RAM%20https%3A%2F%2Faanx.is-a.dev%2Fblog%2Fvps-out-of-ram-tuning-swap-nginx-php-fpm.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <a class="share-btn" href="https://twitter.com/intent/tweet?text=Why%20Your%202%20GB%20VPS%20Runs%20Out%20of%20RAM&url=https%3A%2F%2Faanx.is-a.dev%2Fblog%2Fvps-out-of-ram-tuning-swap-nginx-php-fpm.html" target="_blank" rel="noopener">Share on X</a>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faanx.is-a.dev%2Fblog%2Fvps-out-of-ram-tuning-swap-nginx-php-fpm.html" target="_blank" rel="noopener">Share on LinkedIn</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="related-wrap">
+      <h2>Related articles</h2>
+      <div class="related-grid">
+        <a class="rel-card" href="https://aanx.is-a.dev/blog/ssh-hardening-fresh-linux-vps.html">
+          <div>
+            <div class="rel-thumb"><img src="/blog/images/ssh-hardening-fresh-linux-vps.jpg" alt="Minimalist dark navy and gold illustration of a Linux server rack with a golden shield, key, and padlock" width="480" height="270" loading="lazy" decoding="async"></div>
+            <div class="rel-cat">Server Security</div>
+            <h3>SSH Hardening on a Fresh Linux VPS: The First 15 Minutes After Provisioning</h3>
+            <p>Non-root sudo user, Ed25519 SSH keys, UFW firewall, Fail2Ban, and unattended security patches.</p>
+          </div>
+          <span class="rel-link">Read article →</span>
+        </a>
+        <a class="rel-card" href="https://aanx.is-a.dev/blog/webhook-vs-long-polling-telegram-whatsapp-bots.html">
+          <div>
+            <div class="rel-thumb"><img src="/blog/images/webhook-vs-long-polling-telegram-whatsapp-bots.jpg" alt="Minimalist dark navy and gold illustration of two chat bubble nodes exchanging encrypted signals with a central server hub" width="480" height="270" loading="lazy" decoding="async"></div>
+            <div class="rel-cat">VPS &amp; Hosting</div>
+            <h3>Webhook vs Long Polling for Telegram and WhatsApp Bots on a Small VPS</h3>
+            <p>Compare latency, HTTPS setup, failure handling, and RAM usage before deploying your next bot.</p>
+          </div>
+          <span class="rel-link">Read article →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="https://aanx.is-a.dev/blog/about.html">About</a>
+        <a href="https://aanx.is-a.dev/blog/privacy.html">Privacy Policy</a>
+        <a href="https://aanx.is-a.dev/blog/terms.html">Terms of Service</a>
+        <a href="https://billingku.web.app">BillingKu</a>
+        <a href="https://billingku.web.app/blog/">Blog BillingKu</a>
+      </div>
+      <div>Aanx Code — web development &amp; server specialist, Indonesia.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('aanx-theme');
+      if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+      function syncIcon() {
+        btn.textContent = root.getAttribute('data-theme') === 'light' ? '🌙' : '☀️';
+      }
+      syncIcon();
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('aanx-theme', next);
+        syncIcon();
+      });
+    })();
+  </script>
+</body>
+</html>
