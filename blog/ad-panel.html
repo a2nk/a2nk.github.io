@@ -4,111 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel Iklan — Aanx Code Blog</title>
-<link rel="icon" href="/blog/images/icon-192.png">
-<style>
-:root{--bg:#060b15;--panel:#101a2e;--card:#14213a;--gold:#c9a227;--gold2:#e6c65a;--text:#f2ecdc;--muted:#a9b2c6;--line:#26365a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6}
-.wrap{max-width:860px;margin:0 auto;padding:24px 18px 48px}
-h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--muted);margin:0 0 20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
-label{display:block;font-weight:700;margin:14px 0 6px}
-label small{display:block;font-weight:500;color:var(--muted)}
-textarea,input[type=password]{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
-textarea{min-height:110px;resize:vertical}
-button{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14100a;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer;margin:14px 10px 0 0}
-button.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
-.warn{border-color:#7a5a12;background:#1d1808;color:#f0d48a}
-#status{white-space:pre-wrap;color:var(--muted);margin-top:14px}
-a{color:var(--gold2)}
-</style>
+<meta http-equiv="refresh" content="0; url=https://aanx-ads-panel.aank-altcoin.workers.dev/">
+<title>Panel Ads Aanx is-a.dev</title>
+<style>body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#060b15;color:#f2ecdc;margin:0;padding:40px 16px;text-align:center}a{color:#e6c65a;font-weight:700}</style>
 </head>
 <body>
-<div class="wrap">
-<h1>Panel Iklan Aanx Code Blog</h1>
-<p class="sub">Satu panel untuk semua artikel. Tempel kode JS/HTML iklan per slot, simpan sekali, semua halaman blog otomatis berubah. Slot kosong tampil sebagai placeholder rapi.</p>
-
-<div class="card warn">
-<strong>Keamanan token:</strong> token GitHub yang kamu masukkan hanya disimpan di localStorage browser kamu sendiri dan hanya dikirim ke api.github.com untuk menyimpan file <code>blog/ads-config.js</code>. Jangan bagikan token ke siapa pun. Gunakan token fine-grained yang hanya punya akses Contents read/write ke repo <code>a2nk/a2nk.github.io</code>.
-</div>
-
-<div class="card">
-<label for="token">Token GitHub <small>Disimpan lokal di browser ini. Kosongkan bila hanya ingin menyalin konfigurasi.</small></label>
-<input type="password" id="token" autocomplete="off" placeholder="github_pat_...">
-
-<label for="slot-header">Slot Header <small>Paling atas halaman, di atas header utama.</small></label>
-<textarea id="slot-header" placeholder="Tempel kode iklan header di sini"></textarea>
-
-<label for="slot-navbar">Slot Navbar <small>Tepat di bawah header/nav utama.</small></label>
-<textarea id="slot-navbar" placeholder="Tempel kode iklan navbar di sini"></textarea>
-
-<label for="slot-articleMiddle">Slot Tengah Artikel <small>Di tengah isi artikel / konten utama.</small></label>
-<textarea id="slot-articleMiddle" placeholder="Tempel kode iklan tengah artikel di sini"></textarea>
-
-<label for="slot-footer">Slot Footer <small>Tepat di atas footer situs.</small></label>
-<textarea id="slot-footer" placeholder="Tempel kode iklan footer di sini"></textarea>
-
-<button id="save" type="button">Simpan ke semua artikel</button>
-<button id="copy" type="button" class="ghost">Salin konfigurasi</button>
-<div id="status" role="status"></div>
-</div>
-
-<p class="sub">Konfigurasi pusat: <a href="/blog/ads-config.js">/blog/ads-config.js</a>. Halaman ini tidak ditautkan dari navigasi publik dan ditandai noindex.</p>
-</div>
-
-<script src="/blog/ads-config.js"></script>
-<script>
-(function () {
-  var fields = ["header", "navbar", "articleMiddle", "footer"];
-  var status = document.getElementById("status");
-  var tokenInput = document.getElementById("token");
-  tokenInput.value = localStorage.getItem("aanx-ad-panel-token") || "";
-  var cfg = window.AANX_ADS || {};
-  fields.forEach(function (k) { document.getElementById("slot-" + k).value = cfg[k] || ""; });
-
-  function buildConfig() {
-    var obj = {};
-    fields.forEach(function (k) { obj[k] = document.getElementById("slot-" + k).value; });
-    return "// Aanx Code Blog ad configuration.\n" +
-      "// Edit this one file (or use /blog/ad-panel.html) and every blog page updates automatically.\n" +
-      "// Paste ad JS/HTML code per slot as a string. Leave empty to show the placeholder.\n" +
-      "window.AANX_ADS = " + JSON.stringify(obj, null, 2) + ";\n";
-  }
-  function b64(str) {
-    var bytes = new TextEncoder().encode(str), bin = "";
-    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
-    return btoa(bin);
-  }
-  document.getElementById("copy").addEventListener("click", function () {
-    var text = buildConfig();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        status.textContent = "Konfigurasi tersalin. Tempel ke file blog/ads-config.js di repo bila tidak memakai token.";
-      }, function () { status.textContent = text; });
-    } else { status.textContent = text; }
-  });
-  document.getElementById("save").addEventListener("click", function () {
-    var token = tokenInput.value.trim();
-    if (!token) { status.textContent = "Isi token GitHub dulu, atau pakai tombol Salin konfigurasi."; return; }
-    localStorage.setItem("aanx-ad-panel-token", token);
-    status.textContent = "Menyimpan ke GitHub...";
-    var api = "https://api.github.com/repos/a2nk/a2nk.github.io/contents/blog/ads-config.js";
-    var headers = { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" };
-    fetch(api + "?ref=main", { headers: headers })
-      .then(function (r) { if (!r.ok) throw new Error("Gagal membaca file lama: HTTP " + r.status); return r.json(); })
-      .then(function (cur) {
-        return fetch(api, {
-          method: "PUT", headers: headers,
-          body: JSON.stringify({ message: "Update blog ad slots", content: b64(buildConfig()), sha: cur.sha, branch: "main" })
-        });
-      })
-      .then(function (r) {
-        if (!r.ok) return r.text().then(function (t) { throw new Error("Gagal menyimpan: HTTP " + r.status + " " + t.slice(0, 200)); });
-        status.textContent = "Berhasil disimpan. Semua artikel otomatis memakai iklan baru setelah GitHub Pages selesai deploy (biasanya 1-2 menit).";
-      })
-      .catch(function (e) { status.textContent = String(e.message || e); });
-  });
-})();
-</script>
+<h1>Panel Ads Aanx is-a.dev</h1>
+<p>Panel iklan sekarang memakai login username + password. Mengalihkan ke panel login…</p>
+<p><a href="https://aanx-ads-panel.aank-altcoin.workers.dev/">Buka Panel Ads Aanx is-a.dev</a></p>
 </body>
 </html>
