@@ -105,6 +105,16 @@ article.page pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,mon
 article.page p code,article.page li code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 article.page ul,article.page ol{margin:0 0 16px;padding-left:24px;color:var(--bodytext);font-size:17.5px}
 article.page li{margin-bottom:8px}
+
+/* Ad slots (managed centrally in blog/ads-config.js) */
+.ad-slot{max-width:100%;overflow:hidden;margin:18px auto;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box}
+.ad-slot .ad-label{opacity:.75}
+.ad-slot-header,.ad-slot-navbar,.ad-slot-footer{min-height:90px}
+.ad-slot-article-middle{min-height:250px}
+.grid>.ad-slot{grid-column:1/-1;width:100%}
+.ad-slot-filled{text-transform:none;letter-spacing:normal;font-size:inherit}
+.ad-slot img,.ad-slot iframe{max-width:100%}
+@media(max-width:720px){.ad-slot-header,.ad-slot-navbar,.ad-slot-footer{min-height:60px}.ad-slot-article-middle{min-height:200px}.ad-slot{margin:14px auto;border-radius:14px}}
 </style>
 <script type="application/ld+json">
   {
@@ -145,12 +155,15 @@ article.page li{margin-bottom:8px}
   </script>
 </head>
 <body>
+<div class="wrap"><div class="ad-slot ad-slot-header" data-ad-slot="header"><span class="ad-label">Advertisement</span><!-- Paste ad JS code in blog/ads-config.js: header --></div></div>
 <header class="top"><div class="wrap">
 <a href="/blog/" style="display:flex;align-items:center;gap:14px"><img class="logo" src="/blog/images/icon-192.png" width="40" height="40" decoding="async" alt="Aanx Code logo">
 <span class="brand">Aanx Code<small>Blog</small></span></a>
 <nav class="desk"><a href="/">Home</a><a href="/blog/">Articles</a><a href="/blog/#categories">Categories</a><a href="/blog/about.html">About</a></nav>
 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="false" title="Light / dark mode"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
+<div class="wrap"><div class="ad-slot ad-slot-navbar" data-ad-slot="navbar"><span class="ad-label">Advertisement</span><!-- Paste ad JS code in blog/ads-config.js: navbar --></div></div>
+
 <article class="page">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; <a href="/blog/#categories">VPS &amp; Hosting</a></nav>
 <div class="meta"><span class="cat">VPS &amp; Hosting</span><span><time datetime="2026-12-31">2026-12-31</time></span><span>5 min read</span><span>by <a href="/">Aanx Code</a></span></div>
@@ -178,7 +191,8 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab</code></pre>
         <pre><code>sudo sysctl vm.swappiness=10
 echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.d/99-swap.conf</code></pre>
 
-        <h2>Right-size PHP-FPM instead of leaving defaults</h2>
+        <div class="ad-slot ad-slot-article-middle" data-ad-slot="article-middle"><span class="ad-label">Advertisement</span><!-- Paste ad JS code in blog/ads-config.js: article-middle --></div>
+<h2>Right-size PHP-FPM instead of leaving defaults</h2>
         <p>This is where most 2 GB servers fall over. One PHP-FPM worker handling WordPress or Laravel easily uses 40 MB to 80 MB of RAM. If <code>pm.max_children</code> is set to 50, a burst of bot crawlers spawns dozens of workers and blows straight past 2 GB.</p>
         <p>Measure your average worker size first, then calculate conservatively:</p>
         <ul>
@@ -224,6 +238,7 @@ echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.d/99-swap.conf</code></pre>
 <p>Compare latency, HTTPS setup, failure handling, and RAM usage before deploying your next bot.</p>
 <div class="read"><a href="/blog/webhook-vs-long-polling-telegram-whatsapp-bots.html">Read article &rarr;</a></div></div></article>
 </div></section>
+<div class="wrap"><div class="ad-slot ad-slot-footer" data-ad-slot="footer"><span class="ad-label">Advertisement</span><!-- Paste ad JS code in blog/ads-config.js: footer --></div></div>
 <footer class="site"><div class="wrap">
 <a href="/blog/about.html">About</a> &middot; <a href="/blog/privacy.html">Privacy Policy</a> &middot; <a href="/blog/terms.html">Terms of Service</a> &middot; <a href="https://billingku.web.app">BillingKu</a> &middot; <a href="https://billingku.web.app/blog/">Blog BillingKu</a><br>
 Aanx Code — web development &amp; server specialist, Indonesia.
@@ -231,5 +246,7 @@ Aanx Code — web development &amp; server specialist, Indonesia.
 <nav class="bottom"><a href="/" class=""><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="/blog/" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Articles</a><a href="/blog/#categories" class=""><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Categories</a><a href="/blog/about.html" class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>About</a></nav>
 <script>(function(){var b=document.getElementById('theme-toggle');function sync(){var light=document.documentElement.dataset.theme==='light';b.setAttribute('aria-pressed',light?'true':'false');b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');var m=document.getElementById('theme-color');if(m)m.content=light?'#eef0f3':'#060b15';}b.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('aanx-theme',next);}catch(e){}sync();});sync();})();</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/blog/sw.js').catch(function(){});}</script>
+<script src="/blog/ads-config.js" defer></script>
+<script src="/blog/ads.js" defer></script>
 </body>
 </html>

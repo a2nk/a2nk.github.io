@@ -96,15 +96,28 @@ html[data-theme="light"] .theme-toggle .icon-sun{display:none}
 html[data-theme="light"] .theme-toggle .icon-moon{display:block}
 @media(min-width:720px){nav.desk{margin-left:auto}.theme-toggle{margin-left:18px}}
 @media(prefers-reduced-motion:reduce){.card,.btn,.icons a{transition:none}.card:hover,.btn:hover,.icons a:hover{transform:none}}
+
+/* Ad slots (managed centrally in blog/ads-config.js) */
+.ad-slot{max-width:100%;overflow:hidden;margin:18px auto;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box}
+.ad-slot .ad-label{opacity:.75}
+.ad-slot-header,.ad-slot-navbar,.ad-slot-footer{min-height:90px}
+.ad-slot-article-middle{min-height:250px}
+.grid>.ad-slot{grid-column:1/-1;width:100%}
+.ad-slot-filled{text-transform:none;letter-spacing:normal;font-size:inherit}
+.ad-slot img,.ad-slot iframe{max-width:100%}
+@media(max-width:720px){.ad-slot-header,.ad-slot-navbar,.ad-slot-footer{min-height:60px}.ad-slot-article-middle{min-height:200px}.ad-slot{margin:14px auto;border-radius:14px}}
 </style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "The Monthly Website Report a Business Owner Actually Reads", "description": "Most website reports are charts nobody opens. Here is the one-page monthly summary that shows enquiries, problems, and next steps in language an owner cares about.", "inLanguage": "en", "articleSection": "Websites for Small Business", "wordCount": 969, "image": {"@type": "ImageObject", "url": "https://aanx.is-a.dev/blog/images/monthly-website-report-business-owner.jpg", "width": 1200, "height": 630}, "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://aanx.is-a.dev/blog/monthly-website-report-business-owner.html"}, "author": {"@type": "Person", "@id": "https://aanx.is-a.dev/#person", "name": "Aanx Code", "url": "https://aanx.is-a.dev/"}, "publisher": {"@type": "Organization", "name": "Aanx Code", "url": "https://aanx.is-a.dev/", "logo": {"@type": "ImageObject", "url": "https://aanx.is-a.dev/blog/images/icon-512.png", "width": 512, "height": 512}}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aanx.is-a.dev/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://aanx.is-a.dev/blog/"}, {"@type": "ListItem", "position": 3, "name": "The Monthly Website Report a Business Owner Actually Reads", "item": "https://aanx.is-a.dev/blog/monthly-website-report-business-owner.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should a monthly website report include?", "acceptedAnswer": {"@type": "Answer", "text": "Enquiries, calls, bookings, or orders first, then where visitors came from, the pages doing the most work, a plain-language health note covering uptime, updates, backups, and speed, and finally one to three recommended next steps."}}, {"@type": "Question", "name": "Is traffic still worth reporting?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as context rather than the headline. Comparing traffic with enquiries shows whether a problem is visibility, meaning fewer people arriving, or conversion, meaning people arrive but do not contact you. Those need very different fixes."}}, {"@type": "Question", "name": "How long should the report be?", "acceptedAnswer": {"@type": "Answer", "text": "One page, readable in about two minutes, in the same format every month. If an owner needs a glossary to understand it, the report is written for the wrong audience and will simply stop being opened."}}]}]</script>
 </head>
 <body>
+<div class="wrap"><div class="ad-slot ad-slot-header" data-ad-slot="header"><span class="ad-label">Advertisement</span><!-- Paste ad JS code in blog/ads-config.js: header --></div></div>
 <header class="top"><div class="wrap">
 <a href="/blog/" style="display:flex;align-items:center;gap:14px"><img class="logo" src="/blog/images/icon-192.png" width="40" height="40" decoding="async" alt="Aanx Code logo">
 <span class="brand">Aanx Code<small>Blog</small></span></a>
 <nav class="desk"><a href="/">Home</a><a href="/blog/">Articles</a><a href="/blog/#categories">Categories</a><a href="/blog/about.html">About</a></nav>
 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="false" title="Light / dark mode"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
+<div class="wrap"><div class="ad-slot ad-slot-navbar" data-ad-slot="navbar"><span class="ad-label">Advertisement</span><!-- Paste ad JS code in blog/ads-config.js: navbar --></div></div>
+
 <article class="page">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; <a href="/blog/#categories">Websites for Small Business</a></nav>
 <div class="meta"><span class="cat">Websites for Small Business</span><span><time datetime="2026-12-27">2026-12-27</time></span><span>4 min read</span><span>by <a href="/">Aanx Code</a></span></div>
@@ -118,6 +131,7 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:block}
 <h2>Show where people found you</h2>
 <p>Owners understand channels when they are named like real life. People who searched on Google, people who came from your Google Business Profile, people who clicked from Instagram, people who typed your address directly. A short list of the top few sources, with enquiries attached where possible, tells you where your marketing effort is actually paying off.</p>
 <p>The same goes for the searches that brought people in. A handful of real phrases, the words customers typed before finding you, is worth more than any keyword ranking table. It shows what people want, in their own language, and it often suggests the next page or article your site should have.</p>
+<div class="ad-slot ad-slot-article-middle" data-ad-slot="article-middle"><span class="ad-label">Advertisement</span><!-- Paste ad JS code in blog/ads-config.js: article-middle --></div>
 <h2>Name the pages that earn their keep</h2>
 <p>Every small website has a few pages doing most of the work, usually the homepage, one or two service pages, and the contact or booking page. Listing the most visited pages, and which of them produced enquiries, helps an owner see the site as a small team of employees rather than a mysterious whole. It also makes the next improvement obvious. If the price page gets plenty of visits but few enquiries, the conversation is about that page, not a redesign.</p>
 <h2>Report health like a mechanic, not a dashboard</h2>
@@ -147,6 +161,7 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:block}
 <h2><a href="/blog/google-reviews-on-your-website.html">Google Reviews on Your Website: Turning Happy Customers Into Proof</a></h2>
 <p>Showing Google reviews on your website without breaking the rules: where to place them, how to ask properly, widgets vs hand-picked quotes, and replying well.</p>
 <div class="read"><a href="/blog/google-reviews-on-your-website.html">Read article &rarr;</a></div></div></article></div></section>
+<div class="wrap"><div class="ad-slot ad-slot-footer" data-ad-slot="footer"><span class="ad-label">Advertisement</span><!-- Paste ad JS code in blog/ads-config.js: footer --></div></div>
 <footer class="site"><div class="wrap">
 <a href="/blog/about.html">About</a> &middot; <a href="/blog/privacy.html">Privacy Policy</a> &middot; <a href="/blog/terms.html">Terms of Service</a> &middot; <a href="https://billingku.web.app">BillingKu</a> &middot; <a href="https://billingku.web.app/blog/">Blog BillingKu</a><br>
 Aanx Code — web development &amp; server specialist, Indonesia.
@@ -154,5 +169,7 @@ Aanx Code — web development &amp; server specialist, Indonesia.
 <nav class="bottom"><a href="/" class=""><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="/blog/" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Articles</a><a href="/blog/#categories" class=""><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Categories</a><a href="/blog/about.html" class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>About</a></nav>
 <script>(function(){var b=document.getElementById('theme-toggle');function sync(){var light=document.documentElement.dataset.theme==='light';b.setAttribute('aria-pressed',light?'true':'false');b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');var m=document.getElementById('theme-color');if(m)m.content=light?'#eef0f3':'#060b15';}b.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('aanx-theme',next);}catch(e){}sync();});sync();})();</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/blog/sw.js').catch(function(){});}</script>
+<script src="/blog/ads-config.js" defer></script>
+<script src="/blog/ads.js" defer></script>
 </body>
 </html>
