@@ -43,7 +43,24 @@
     link.textContent = "Contact";
     terms.after(sep, link);
   }
+  function adsense() {
+    var pub = "ca-pub-1957423669431086";
+    if (!document.querySelector('meta[name="google-adsense-account"]')) {
+      var m = document.createElement("meta");
+      m.name = "google-adsense-account";
+      m.content = pub;
+      document.head.appendChild(m);
+    }
+    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+      var sc = document.createElement("script");
+      sc.async = true;
+      sc.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + pub;
+      sc.crossOrigin = "anonymous";
+      document.head.appendChild(sc);
+    }
+  }
   function start() {
+    adsense();
     hideEmpty();
     footerContact();
     var fallback = window.AANX_ADS || {};
